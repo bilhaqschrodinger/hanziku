@@ -1,0 +1,1496 @@
+(function () {
+  'use strict';
+
+  window.HANZI_CATEGORIES = [
+    { id: 'dasar', name: 'Angka & Dasar', desc: 'Fondasi bilangan dan ukuran' },
+    { id: 'alam', name: 'Alam & Unsur', desc: 'Benda langit dan elemen dasar' },
+    { id: 'orang', name: 'Orang & Keluarga', desc: 'Tubuh manusia dan relasi' },
+    { id: 'aksi', name: 'Kata Kerja Harian', desc: 'Aktivitas yang sering dilakukan' },
+    { id: 'waktu', name: 'Waktu & Tempat', desc: 'Arah, waktu, dan lokasi' },
+    { id: 'sifat', name: 'Sifat & Perasaan', desc: 'Kata sifat dan emosi' },
+    { id: 'benda', name: 'Makanan & Alam Sekitar', desc: 'Santapan dan lingkungan hidup' },
+    { id: 'harian', name: 'Percakapan Inti', desc: 'Kata ganti dan ungkapan umum' }
+  ];
+
+  window.HANZI_DATA = [
+    // ==================== 1. DASAR (12) ====================
+    {
+      id: 'yi',
+      hanzi: '一',
+      pinyin: 'yī',
+      pinyinPlain: 'yi',
+      tone: 1,
+      meaning: 'satu',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Satu goresan mendatar (横 héng)',
+      parts: null,
+      mnemonic: 'Satu garis lurus sederhana melambangkan angka satu.',
+      example: { hanzi: '一个人', pinyin: 'yí gè rén', meaning: 'satu orang' }
+    },
+    {
+      id: 'er',
+      hanzi: '二',
+      pinyin: 'èr',
+      pinyinPlain: 'er',
+      tone: 4,
+      meaning: 'dua',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Dua garis mendatar bertumpuk',
+      parts: null,
+      mnemonic: 'Dua garis sejajar melambangkan angka dua; garis atas lebih pendek agar seimbang.',
+      example: { hanzi: '二月', pinyin: 'èr yuè', meaning: 'bulan Februari' }
+    },
+    {
+      id: 'san',
+      hanzi: '三',
+      pinyin: 'sān',
+      pinyinPlain: 'san',
+      tone: 1,
+      meaning: 'tiga',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Tiga garis mendatar bertumpuk',
+      parts: null,
+      mnemonic: 'Tiga garis bertingkat: langit, manusia, dan bumi menjadi angka tiga.',
+      example: { hanzi: '三天', pinyin: 'sān tiān', meaning: 'tiga hari' }
+    },
+    {
+      id: 'si',
+      hanzi: '四',
+      pinyin: 'sì',
+      pinyinPlain: 'si',
+      tone: 4,
+      meaning: 'empat',
+      category: 'dasar',
+      hsk: 1,
+      radicals: '囗 (kotak batas) + 儿 (kaki di dalam)',
+      parts: null,
+      mnemonic: 'Bayangkan sebuah jendela berbingkai kotak dengan tirai terbelah dua di tengah—empat sisi.',
+      example: { hanzi: '四个', pinyin: 'sì gè', meaning: 'empat buah' }
+    },
+    {
+      id: 'wu',
+      hanzi: '五',
+      pinyin: 'wǔ',
+      pinyinPlain: 'wu',
+      tone: 3,
+      meaning: 'lima',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Bentuk rangka menyilang di antara dua garis',
+      parts: null,
+      mnemonic: 'Garis atas dan bawah seperti bingkai dengan sudut menyilang membentuk angka 5.',
+      example: { hanzi: '五点', pinyin: 'wǔ diǎn', meaning: 'jam lima' }
+    },
+    {
+      id: 'liu',
+      hanzi: '六',
+      pinyin: 'liù',
+      pinyinPlain: 'liu',
+      tone: 4,
+      meaning: 'enam',
+      category: 'dasar',
+      hsk: 1,
+      radicals: '亠 (atap) + 八 (kaki terbuka)',
+      parts: null,
+      mnemonic: 'Seperti orang bertopi dengan dua tangan terbuka lebar merayakan angka enam.',
+      example: { hanzi: '六岁', pinyin: 'liù suì', meaning: 'enam tahun' }
+    },
+    {
+      id: 'qi',
+      hanzi: '七',
+      pinyin: 'qī',
+      pinyinPlain: 'qi',
+      tone: 1,
+      meaning: 'tujuh',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Satu garis mendatar dipotong kail melengkung',
+      parts: null,
+      mnemonic: 'Jika diputar terbalik, bentuknya mirip angka 7 yang melengkung di bawah.',
+      example: { hanzi: '七月', pinyin: 'qī yuè', meaning: 'bulan Juli' }
+    },
+    {
+      id: 'ba',
+      hanzi: '八',
+      pinyin: 'bā',
+      pinyinPlain: 'ba',
+      tone: 1,
+      meaning: 'delapan',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Dua goresan miring memisah ke kiri dan kanan',
+      parts: null,
+      mnemonic: 'Dua garis terbuka menyerupai kumis atau jalan bercabang—angka keberuntungan delapan.',
+      example: { hanzi: '八点', pinyin: 'bā diǎn', meaning: 'jam delapan' }
+    },
+    {
+      id: 'jiu',
+      hanzi: '九',
+      pinyin: 'jiǔ',
+      pinyinPlain: 'jiu',
+      tone: 3,
+      meaning: 'sembilan',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Goresan melengkung berkait melintang',
+      parts: null,
+      mnemonic: 'Seperti lengan yang menekuk memamerkan otot hingga sembilan kali.',
+      example: { hanzi: '九月', pinyin: 'jiǔ yuè', meaning: 'bulan September' }
+    },
+    {
+      id: 'shi',
+      hanzi: '十',
+      pinyin: 'shí',
+      pinyinPlain: 'shi',
+      tone: 2,
+      meaning: 'sepuluh',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Dua garis tegak dan mendatar berpotongan',
+      parts: null,
+      mnemonic: 'Tanda tambah (+) menandakan hitungan penuh satu puluhan (sepuluh).',
+      example: { hanzi: '十块', pinyin: 'shí kuài', meaning: 'sepuluh yuan' }
+    },
+    {
+      id: 'da',
+      hanzi: '大',
+      pinyin: 'dà',
+      pinyinPlain: 'da',
+      tone: 4,
+      meaning: 'besar',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Piktogram orang merentangkan tangan',
+      parts: null,
+      mnemonic: 'Orang (人) merentangkan kedua tangannya selebar mungkin untuk menunjukkan sesuatu yang besar.',
+      example: { hanzi: '大家', pinyin: 'dàjiā', meaning: 'semua orang' }
+    },
+    {
+      id: 'xiao',
+      hanzi: '小',
+      pinyin: 'xiǎo',
+      pinyinPlain: 'xiao',
+      tone: 3,
+      meaning: 'kecil',
+      category: 'dasar',
+      hsk: 1,
+      radicals: 'Garis tengah diapit dua titik kecil',
+      parts: null,
+      mnemonic: 'Sesuatu yang dipotong-potong menjadi butiran mungil di kiri dan kanan—kecil.',
+      example: { hanzi: '小心', pinyin: 'xiǎoxīn', meaning: 'hati-hati' }
+    },
+
+    // ==================== 2. ALAM & UNSUR (12) ====================
+    {
+      id: 'ri',
+      hanzi: '日',
+      pinyin: 'rì',
+      pinyinPlain: 'ri',
+      tone: 4,
+      meaning: 'matahari / hari',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram cakram matahari',
+      parts: null,
+      mnemonic: 'Dahulu berbentuk bulat dengan titik di tengah; kini berbentuk jendela kotak bercahaya.',
+      example: { hanzi: '生日', pinyin: 'shēngrì', meaning: 'hari ulang tahun' }
+    },
+    {
+      id: 'yue',
+      hanzi: '月',
+      pinyin: 'yuè',
+      pinyinPlain: 'yue',
+      tone: 4,
+      meaning: 'bulan',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram bulan sabit',
+      parts: null,
+      mnemonic: 'Lengkungan tegak dengan dua garis di dalam menyerupai bulan sabit di langit malam.',
+      example: { hanzi: '月亮', pinyin: 'yuèliang', meaning: 'bulan di langit' }
+    },
+    {
+      id: 'shan',
+      hanzi: '山',
+      pinyin: 'shān',
+      pinyinPlain: 'shan',
+      tone: 1,
+      meaning: 'gunung',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram tiga puncak gunung',
+      parts: null,
+      mnemonic: 'Tiga garis tegak dengan puncak tertinggi di tengah persis gambar pegunungan.',
+      example: { hanzi: '爬山', pinyin: 'pá shān', meaning: 'mendaki gunung' }
+    },
+    {
+      id: 'shui',
+      hanzi: '水',
+      pinyin: 'shuǐ',
+      pinyinPlain: 'shui',
+      tone: 3,
+      meaning: 'air',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram aliran air bercabang',
+      parts: null,
+      mnemonic: 'Aliran sungai utama di tengah dengan percikan riak air di sisi kiri dan kanan.',
+      example: { hanzi: '喝水', pinyin: 'hē shuǐ', meaning: 'minum air' }
+    },
+    {
+      id: 'huo',
+      hanzi: '火',
+      pinyin: 'huǒ',
+      pinyinPlain: 'huo',
+      tone: 3,
+      meaning: 'api',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram lidah api menyala',
+      parts: null,
+      mnemonic: 'Seperti orang (人) yang dikelilingi percikan bara di kiri dan kanan—kobaran api.',
+      example: { hanzi: '火车', pinyin: 'huǒchē', meaning: 'kereta api' }
+    },
+    {
+      id: 'mu',
+      hanzi: '木',
+      pinyin: 'mù',
+      pinyinPlain: 'mu',
+      tone: 4,
+      meaning: 'pohon / kayu',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram batang, dahan, dan akar pohon',
+      parts: null,
+      mnemonic: 'Batang tegak di tengah, dahan mendatar di atas, dan akar menyebar ke bawah.',
+      example: { hanzi: '木头', pinyin: 'mùtou', meaning: 'kayu' }
+    },
+    {
+      id: 'tu',
+      hanzi: '土',
+      pinyin: 'tǔ',
+      pinyinPlain: 'tu',
+      tone: 3,
+      meaning: 'tanah',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Piktogram gundukan tanah di atas permukaan',
+      parts: null,
+      mnemonic: 'Tunas/salib kecil menancap di atas lapisan tanah dasar yang lebar.',
+      example: { hanzi: '土地', pinyin: 'tǔdì', meaning: 'lahan / tanah' }
+    },
+    {
+      id: 'yu',
+      hanzi: '雨',
+      pinyin: 'yǔ',
+      pinyinPlain: 'yu',
+      tone: 3,
+      meaning: 'hujan',
+      category: 'alam',
+      hsk: 1,
+      radicals: 'Langit mendung dengan empat titik rintik air',
+      parts: null,
+      mnemonic: 'Garis paling atas adalah langit, di bawahnya jendela awan penuh empat tetes air hujan.',
+      example: { hanzi: '下雨', pinyin: 'xià yǔ', meaning: 'turun hujan' }
+    },
+    {
+      id: 'tian',
+      hanzi: '天',
+      pinyin: 'tiān',
+      pinyinPlain: 'tian',
+      tone: 1,
+      meaning: 'langit / hari',
+      category: 'alam',
+      hsk: 1,
+      radicals: '一 (batas atas) + 大 (orang besar)',
+      parts: null,
+      mnemonic: 'Sesuatu yang terbentang tepat di atas kepala manusia besar (大) adalah langit.',
+      example: { hanzi: '今天', pinyin: 'jīntiān', meaning: 'hari ini' }
+    },
+    {
+      id: 'ming',
+      hanzi: '明',
+      pinyin: 'míng',
+      pinyinPlain: 'ming',
+      tone: 2,
+      meaning: 'terang / cerah',
+      category: 'alam',
+      hsk: 1,
+      radicals: '日 (matahari) + 月 (bulan)',
+      parts: [
+        { char: '日', label: 'matahari' },
+        { char: '月', label: 'bulan' }
+      ],
+      mnemonic: 'Matahari (日) dan bulan (月) bersinar bersama—pasti sangat terang benderang.',
+      example: { hanzi: '明天', pinyin: 'míngtiān', meaning: 'besok' }
+    },
+    {
+      id: 'lin',
+      hanzi: '林',
+      pinyin: 'lín',
+      pinyinPlain: 'lin',
+      tone: 2,
+      meaning: 'hutan',
+      category: 'alam',
+      hsk: 2,
+      radicals: '木 (pohon) + 木 (pohon)',
+      parts: [
+        { char: '木', label: 'pohon' },
+        { char: '木', label: 'pohon' }
+      ],
+      mnemonic: 'Dua pohon (木) berdiri berdampingan membentuk hutan rimbun.',
+      example: { hanzi: '树林', pinyin: 'shùlín', meaning: 'hutan pepohonan' }
+    },
+    {
+      id: 'qing',
+      hanzi: '晴',
+      pinyin: 'qíng',
+      pinyinPlain: 'qing',
+      tone: 2,
+      meaning: 'cuaca cerah',
+      category: 'alam',
+      hsk: 1,
+      radicals: '日 (matahari) + 青 (biru cerah)',
+      parts: [
+        { char: '日', label: 'matahari' },
+        { char: '青', label: 'biru jernih' }
+      ],
+      mnemonic: 'Matahari (日) bersinar di langit biru jernih (青), tanda cuaca cerah.',
+      example: { hanzi: '晴天', pinyin: 'qíngtiān', meaning: 'hari yang cerah' }
+    },
+
+    // ==================== 3. ORANG & KELUARGA (12) ====================
+    {
+      id: 'ren',
+      hanzi: '人',
+      pinyin: 'rén',
+      pinyinPlain: 'ren',
+      tone: 2,
+      meaning: 'orang / manusia',
+      category: 'orang',
+      hsk: 1,
+      radicals: 'Piktogram dua kaki manusia berjalan',
+      parts: null,
+      mnemonic: 'Dua goresan miring saling bersandar bagaikan manusia berjalan dengan dua kaki.',
+      example: { hanzi: '中国人', pinyin: 'Zhōngguórén', meaning: 'orang Tiongkok' }
+    },
+    {
+      id: 'kou',
+      hanzi: '口',
+      pinyin: 'kǒu',
+      pinyinPlain: 'kou',
+      tone: 3,
+      meaning: 'mulut',
+      category: 'orang',
+      hsk: 1,
+      radicals: 'Piktogram mulut terbuka',
+      parts: null,
+      mnemonic: 'Bentuk kotak sederhana menyerupai mulut yang terbuka saat berbicara atau makan.',
+      example: { hanzi: '入口', pinyin: 'rùkǒu', meaning: 'pintu masuk' }
+    },
+    {
+      id: 'shou',
+      hanzi: '手',
+      pinyin: 'shǒu',
+      pinyinPlain: 'shou',
+      tone: 3,
+      meaning: 'tangan',
+      category: 'orang',
+      hsk: 1,
+      radicals: 'Piktogram telapak dan jari tangan',
+      parts: null,
+      mnemonic: 'Garis melengkung di tengah sebagai pergelangan tangan dengan jari-jari terentang.',
+      example: { hanzi: '手机', pinyin: 'shǒujī', meaning: 'ponsel' }
+    },
+    {
+      id: 'mu-eye',
+      hanzi: '目',
+      pinyin: 'mù',
+      pinyinPlain: 'mu',
+      tone: 4,
+      meaning: 'mata',
+      category: 'orang',
+      hsk: 2,
+      radicals: 'Piktogram bola mata diputar tegak',
+      parts: null,
+      mnemonic: 'Mirip 日 (matahari), tetapi lebih ramping dengan dua garis di dalam seperti kelopak dan pupil mata.',
+      example: { hanzi: '目前', pinyin: 'mùqián', meaning: 'saat ini' }
+    },
+    {
+      id: 'xin',
+      hanzi: '心',
+      pinyin: 'xīn',
+      pinyinPlain: 'xin',
+      tone: 1,
+      meaning: 'hati / jantung',
+      category: 'orang',
+      hsk: 1,
+      radicals: 'Piktogram jantung dan biliknya',
+      parts: null,
+      mnemonic: 'Mangkuk melengkung berisi tiga titik detak yang melambangkan jantung dan perasaan.',
+      example: { hanzi: '开心', pinyin: 'kāixīn', meaning: 'senang hati' }
+    },
+    {
+      id: 'nu',
+      hanzi: '女',
+      pinyin: 'nǚ',
+      pinyinPlain: 'nv',
+      tone: 3,
+      meaning: 'perempuan',
+      category: 'orang',
+      hsk: 1,
+      radicals: 'Piktogram sosok perempuan anggun',
+      parts: null,
+      mnemonic: 'Sosok yang duduk anggun dengan tangan menyilang dan bahu lebar.',
+      example: { hanzi: '女儿', pinyin: 'nǚ’ér', meaning: 'anak perempuan' }
+    },
+    {
+      id: 'zi',
+      hanzi: '子',
+      pinyin: 'zǐ',
+      pinyinPlain: 'zi',
+      tone: 3,
+      meaning: 'anak',
+      category: 'orang',
+      hsk: 1,
+      radicals: 'Piktogram bayi dibedong',
+      parts: null,
+      mnemonic: 'Kepala bulat di atas dengan kedua tangan merentang di dalam bedong bayi.',
+      example: { hanzi: '儿子', pinyin: 'érzi', meaning: 'anak laki-laki' }
+    },
+    {
+      id: 'hao',
+      hanzi: '好',
+      pinyin: 'hǎo',
+      pinyinPlain: 'hao',
+      tone: 3,
+      meaning: 'baik / bagus',
+      category: 'orang',
+      hsk: 1,
+      radicals: '女 (perempuan) + 子 (anak)',
+      parts: [
+        { char: '女', label: 'ibu/perempuan' },
+        { char: '子', label: 'anak' }
+      ],
+      mnemonic: 'Seorang ibu (女) memeluk anaknya (子)—gambaran hal yang paling baik dan hangat.',
+      example: { hanzi: '你好', pinyin: 'nǐ hǎo', meaning: 'halo' }
+    },
+    {
+      id: 'ma',
+      hanzi: '妈',
+      pinyin: 'mā',
+      pinyinPlain: 'ma',
+      tone: 1,
+      meaning: 'ibu',
+      category: 'orang',
+      hsk: 1,
+      radicals: '女 (perempuan) + 马 (kuda / bunyi ma)',
+      parts: [
+        { char: '女', label: 'perempuan' },
+        { char: '马', label: 'bunyi ma' }
+      ],
+      mnemonic: 'Radikal perempuan (女) digabung petunjuk bunyi kuda (马, mǎ) menjadi ibu (mā).',
+      example: { hanzi: '妈妈', pinyin: 'māma', meaning: 'mama / ibu' }
+    },
+    {
+      id: 'jie',
+      hanzi: '姐',
+      pinyin: 'jiě',
+      pinyinPlain: 'jie',
+      tone: 3,
+      meaning: 'kakak perempuan',
+      category: 'orang',
+      hsk: 1,
+      radicals: '女 (perempuan) + 且 (bertingkat / selain)',
+      parts: [
+        { char: '女', label: 'perempuan' },
+        { char: '且', label: 'tingkatan/bunyi' }
+      ],
+      mnemonic: 'Perempuan (女) yang tingkatannya lebih tua di rumah (且) adalah kakak perempuan.',
+      example: { hanzi: '姐姐', pinyin: 'jiějie', meaning: 'kakak perempuan' }
+    },
+    {
+      id: 'peng',
+      hanzi: '朋',
+      pinyin: 'péng',
+      pinyinPlain: 'peng',
+      tone: 2,
+      meaning: 'teman',
+      category: 'orang',
+      hsk: 1,
+      radicals: '月 (bulan) + 月 (bulan)',
+      parts: [
+        { char: '月', label: 'bulan' },
+        { char: '月', label: 'bulan' }
+      ],
+      mnemonic: 'Dua bulan (月) bersinar berdampingan setara—itulah arti teman sejati.',
+      example: { hanzi: '朋友', pinyin: 'péngyou', meaning: 'teman / sahabat' }
+    },
+    {
+      id: 'nan',
+      hanzi: '男',
+      pinyin: 'nán',
+      pinyinPlain: 'nan',
+      tone: 2,
+      meaning: 'laki-laki',
+      category: 'orang',
+      hsk: 2,
+      radicals: '田 (sawah) + 力 (tenaga)',
+      parts: [
+        { char: '田', label: 'sawah' },
+        { char: '力', label: 'tenaga' }
+      ],
+      mnemonic: 'Mengeluarkan tenaga (力) bekerja di ladang sawah (田) menggambarkan kaum laki-laki.',
+      example: { hanzi: '男人', pinyin: 'nánrén', meaning: 'pria / laki-laki' }
+    },
+
+    // ==================== 4. KATA KERJA HARIAN (12) ====================
+    {
+      id: 'kan',
+      hanzi: '看',
+      pinyin: 'kàn',
+      pinyinPlain: 'kan',
+      tone: 4,
+      meaning: 'melihat / menonton',
+      category: 'aksi',
+      hsk: 1,
+      radicals: '手 (tangan di atas) + 目 (mata)',
+      parts: [
+        { char: '手', label: 'tangan' },
+        { char: '目', label: 'mata' }
+      ],
+      mnemonic: 'Menaruh tangan (手) di atas mata (目) untuk menaungi silau matahari saat melihat jauh.',
+      example: { hanzi: '看书', pinyin: 'kàn shū', meaning: 'membaca buku' }
+    },
+    {
+      id: 'ting',
+      hanzi: '听',
+      pinyin: 'tīng',
+      pinyinPlain: 'ting',
+      tone: 1,
+      meaning: 'mendengar',
+      category: 'aksi',
+      hsk: 1,
+      radicals: '口 (mulut) + 斤 (kapak / bunyi)',
+      parts: [
+        { char: '口', label: 'mulut' },
+        { char: '斤', label: 'bunyi/kapak' }
+      ],
+      mnemonic: 'Mulut (口) berucap keras seperti bunyi tebasan kapak (斤), lalu telinga kita mendengar.',
+      example: { hanzi: '听音乐', pinyin: 'tīng yīnyuè', meaning: 'mendengarkan musik' }
+    },
+    {
+      id: 'shuo',
+      hanzi: '说',
+      pinyin: 'shuō',
+      pinyinPlain: 'shuo',
+      tone: 1,
+      meaning: 'berbicara',
+      category: 'aksi',
+      hsk: 1,
+      radicals: '讠 (ucapan) + 兑 (tukar/lancar)',
+      parts: [
+        { char: '讠', label: 'ucapan' },
+        { char: '兑', label: 'lancar/tukar' }
+      ],
+      mnemonic: 'Kata-kata (讠) yang meluncur lancar saling bertukar (兑) berarti berbicara.',
+      example: { hanzi: '说话', pinyin: 'shuōhuà', meaning: 'berbicara' }
+    },
+    {
+      id: 'chi',
+      hanzi: '吃',
+      pinyin: 'chī',
+      pinyinPlain: 'chi',
+      tone: 1,
+      meaning: 'makan',
+      category: 'aksi',
+      hsk: 1,
+      radicals: '口 (mulut) + 乞 (meminta)',
+      parts: [
+        { char: '口', label: 'mulut' },
+        { char: '乞', label: 'meminta' }
+      ],
+      mnemonic: 'Mulut (口) yang terus meminta (乞) asupan makanan—makan.',
+      example: { hanzi: '吃饭', pinyin: 'chīfàn', meaning: 'makan nasi' }
+    },
+    {
+      id: 'he',
+      hanzi: '喝',
+      pinyin: 'hē',
+      pinyinPlain: 'he',
+      tone: 1,
+      meaning: 'minum',
+      category: 'aksi',
+      hsk: 1,
+      radicals: '口 (mulut) + 曷 (haus/mengapa)',
+      parts: [
+        { char: '口', label: 'mulut' },
+        { char: '曷', label: 'tenggorokan' }
+      ],
+      mnemonic: 'Mulut (口) terbuka menyegarkan tenggorokan yang kering dengan minum.',
+      example: { hanzi: '喝茶', pinyin: 'hē chá', meaning: 'minum teh' }
+    },
+    {
+      id: 'xiu',
+      hanzi: '休',
+      pinyin: 'xiū',
+      pinyinPlain: 'xiu',
+      tone: 1,
+      meaning: 'beristirahat',
+      category: 'aksi',
+      hsk: 2,
+      radicals: '亻 (orang) + 木 (pohon)',
+      parts: [
+        { char: '亻', label: 'orang' },
+        { char: '木', label: 'pohon' }
+      ],
+      mnemonic: 'Seseorang (亻) bersandar di bawah pohon rindang (木) untuk beristirahat.',
+      example: { hanzi: '休息', pinyin: 'xiūxi', meaning: 'beristirahat' }
+    },
+    {
+      id: 'zou',
+      hanzi: '走',
+      pinyin: 'zǒu',
+      pinyinPlain: 'zou',
+      tone: 3,
+      meaning: 'berjalan / pergi',
+      category: 'aksi',
+      hsk: 2,
+      radicals: '土 (tanah) + 止 (kaki melangkah)',
+      parts: null,
+      mnemonic: 'Kaki yang mengayun cepat di atas tanah (土)—berjalan.',
+      example: { hanzi: '走路', pinyin: 'zǒulù', meaning: 'berjalan kaki' }
+    },
+    {
+      id: 'lai',
+      hanzi: '来',
+      pinyin: 'lái',
+      pinyinPlain: 'lai',
+      tone: 2,
+      meaning: 'datang',
+      category: 'aksi',
+      hsk: 1,
+      radicals: 'Piktogram bulir gandum hadiah dari luar',
+      parts: null,
+      mnemonic: 'Seperti pohon gandum berbuah lebat (米 di atas 土) yang datang membawa panen.',
+      example: { hanzi: '过来', pinyin: 'guòlai', meaning: 'datang ke sini' }
+    },
+    {
+      id: 'qu',
+      hanzi: '去',
+      pinyin: 'qù',
+      pinyinPlain: 'qu',
+      tone: 4,
+      meaning: 'pergi keluar',
+      category: 'aksi',
+      hsk: 1,
+      radicals: '土 (tanah) + 厶 (sosok bergerak)',
+      parts: null,
+      mnemonic: 'Seseorang meninggalkan tempat duduk di tanah (土) untuk pergi.',
+      example: { hanzi: '去学校', pinyin: 'qù xuéxiào', meaning: 'pergi ke sekolah' }
+    },
+    {
+      id: 'xue',
+      hanzi: '学',
+      pinyin: 'xué',
+      pinyinPlain: 'xue',
+      tone: 2,
+      meaning: 'belajar',
+      category: 'aksi',
+      hsk: 1,
+      radicals: 'Tiga titik tangan/ilmu + 冖 (atap) + 子 (anak)',
+      parts: null,
+      mnemonic: 'Anak (子) di bawah atap sekolah menyerap percikan ilmu dari atas.',
+      example: { hanzi: '学习', pinyin: 'xuéxí', meaning: 'belajar' }
+    },
+    {
+      id: 'wen',
+      hanzi: '问',
+      pinyin: 'wèn',
+      pinyinPlain: 'wen',
+      tone: 4,
+      meaning: 'bertanya',
+      category: 'aksi',
+      hsk: 2,
+      radicals: '门 (pintu) + 口 (mulut)',
+      parts: [
+        { char: '门', label: 'pintu' },
+        { char: '口', label: 'mulut' }
+      ],
+      mnemonic: 'Membuka mulut (口) di depan pintu (门) untuk menanyakan alamat atau kabar.',
+      example: { hanzi: '请问', pinyin: 'qǐngwèn', meaning: 'permisi tanya' }
+    },
+    {
+      id: 'shan-flash',
+      hanzi: '闪',
+      pinyin: 'shǎn',
+      pinyinPlain: 'shan',
+      tone: 3,
+      meaning: 'berkilat / menghindar',
+      category: 'aksi',
+      hsk: 2,
+      radicals: '门 (pintu) + 人 (orang)',
+      parts: [
+        { char: '门', label: 'pintu' },
+        { char: '人', label: 'orang' }
+      ],
+      mnemonic: 'Seseorang (人) melintas sekejap di balik pintu (门) secepat kilat.',
+      example: { hanzi: '闪电', pinyin: 'shǎndiàn', meaning: 'kilat / petir' }
+    },
+
+    // ==================== 5. WAKTU & TEMPAT (12) ====================
+    {
+      id: 'jin',
+      hanzi: '今',
+      pinyin: 'jīn',
+      pinyinPlain: 'jin',
+      tone: 1,
+      meaning: 'sekarang / hari ini',
+      category: 'waktu',
+      hsk: 1,
+      radicals: '人 (atap penutup) + kait momen saat ini',
+      parts: null,
+      mnemonic: 'Atap waktu yang menaungi momen yang sedang terjadi tepat sekarang.',
+      example: { hanzi: '今年', pinyin: 'jīnnián', meaning: 'tahun ini' }
+    },
+    {
+      id: 'zao',
+      hanzi: '早',
+      pinyin: 'zǎo',
+      pinyinPlain: 'zao',
+      tone: 3,
+      meaning: 'pagi / awal',
+      category: 'waktu',
+      hsk: 2,
+      radicals: '日 (matahari) + 十 (puncak pohon/tiang)',
+      parts: [
+        { char: '日', label: 'matahari' },
+        { char: '十', label: 'pucuk/tiang' }
+      ],
+      mnemonic: 'Matahari (日) baru saja muncul setinggi pucuk tiang (十)—waktu pagi.',
+      example: { hanzi: '早上好', pinyin: 'zǎoshang hǎo', meaning: 'selamat pagi' }
+    },
+    {
+      id: 'wan',
+      hanzi: '晚',
+      pinyin: 'wǎn',
+      pinyinPlain: 'wan',
+      tone: 3,
+      meaning: 'malam / terlambat',
+      category: 'waktu',
+      hsk: 2,
+      radicals: '日 (matahari) + 免 (terlepas/hilang)',
+      parts: null,
+      mnemonic: 'Ketika matahari (日) mulai menghilang (免) dari ufuk barat, tibalah malam.',
+      example: { hanzi: '晚上', pinyin: 'wǎnshang', meaning: 'malam hari' }
+    },
+    {
+      id: 'nian',
+      hanzi: '年',
+      pinyin: 'nián',
+      pinyinPlain: 'nian',
+      tone: 2,
+      meaning: 'tahun',
+      category: 'waktu',
+      hsk: 1,
+      radicals: 'Piktogram panen gandum tahunan',
+      parts: null,
+      mnemonic: 'Dahulu berarti panen padi sekali setahun; garis-garis bertingkat seperti kalender tahunan.',
+      example: { hanzi: '新年', pinyin: 'xīnnián', meaning: 'tahun baru' }
+    },
+    {
+      id: 'shi-time',
+      hanzi: '时',
+      pinyin: 'shí',
+      pinyinPlain: 'shi',
+      tone: 2,
+      meaning: 'waktu / jam',
+      category: 'waktu',
+      hsk: 1,
+      radicals: '日 (matahari) + 寸 (ukuran inci)',
+      parts: [
+        { char: '日', label: 'matahari' },
+        { char: '寸', label: 'ukuran' }
+      ],
+      mnemonic: 'Mengukur pergerakan bayangan matahari (日) per inci (寸) adalah cara mengukur waktu.',
+      example: { hanzi: '时候', pinyin: 'shíhou', meaning: 'saat / waktu' }
+    },
+    {
+      id: 'shang',
+      hanzi: '上',
+      pinyin: 'shàng',
+      pinyinPlain: 'shang',
+      tone: 4,
+      meaning: 'atas / naik',
+      category: 'waktu',
+      hsk: 1,
+      radicals: 'Garis dasar + penunjuk mengarah ke atas',
+      parts: null,
+      mnemonic: 'Batang berdiri menunjuk ke langit di atas garis dasar—atas.',
+      example: { hanzi: '上班', pinyin: 'shàngbān', meaning: 'masuk kerja' }
+    },
+    {
+      id: 'xia',
+      hanzi: '下',
+      pinyin: 'xià',
+      pinyinPlain: 'xia',
+      tone: 4,
+      meaning: 'bawah / turun',
+      category: 'waktu',
+      hsk: 1,
+      radicals: 'Garis atas + penunjuk mengarah ke bawah',
+      parts: null,
+      mnemonic: 'Kebalikan 上: garis menggantung menunjuk ke bawah lantai.',
+      example: { hanzi: '下午', pinyin: 'xiàwǔ', meaning: 'sore hari' }
+    },
+    {
+      id: 'zhong',
+      hanzi: '中',
+      pinyin: 'zhōng',
+      pinyinPlain: 'zhong',
+      tone: 1,
+      meaning: 'tengah',
+      category: 'waktu',
+      hsk: 1,
+      radicals: 'Kotak sasaran ditembus garis tepat di tengah',
+      parts: null,
+      mnemonic: 'Anak panah menancap persis di tengah-tengah sasaran kotak.',
+      example: { hanzi: '中午', pinyin: 'zhōngwǔ', meaning: 'tengah hari / siang' }
+    },
+    {
+      id: 'guo',
+      hanzi: '国',
+      pinyin: 'guó',
+      pinyinPlain: 'guo',
+      tone: 2,
+      meaning: 'negara',
+      category: 'waktu',
+      hsk: 1,
+      radicals: '囗 (perbatasan wilayah) + 玉 (batu giok berharga)',
+      parts: null,
+      mnemonic: 'Batu giok berharga (玉) yang dijaga di dalam tembok perbatasan (囗)—negara.',
+      example: { hanzi: '中国', pinyin: 'Zhōngguó', meaning: 'Tiongkok' }
+    },
+    {
+      id: 'jia',
+      hanzi: '家',
+      pinyin: 'jiā',
+      pinyinPlain: 'jia',
+      tone: 1,
+      meaning: 'rumah / keluarga',
+      category: 'waktu',
+      hsk: 1,
+      radicals: '宀 (atap) + 豕 (babi ternak)',
+      parts: [
+        { char: '宀', label: 'atap' },
+        { char: '豕', label: 'ternak babi' }
+      ],
+      mnemonic: 'Zaman dulu, punya atap rumah (宀) dengan hewan ternak (豕) di bawahnya berarti rumah tangga mapan.',
+      example: { hanzi: '回家', pinyin: 'huí jiā', meaning: 'pulang ke rumah' }
+    },
+    {
+      id: 'men',
+      hanzi: '门',
+      pinyin: 'mén',
+      pinyinPlain: 'men',
+      tone: 2,
+      meaning: 'pintu',
+      category: 'waktu',
+      hsk: 2,
+      radicals: 'Piktogram daun pintu ganda',
+      parts: null,
+      mnemonic: 'Bingkai pintu salun koboi atau pintu gerbang dua sisi.',
+      example: { hanzi: '开门', pinyin: 'kāimén', meaning: 'membuka pintu' }
+    },
+    {
+      id: 'xiao-school',
+      hanzi: '校',
+      pinyin: 'xiào',
+      pinyinPlain: 'xiao',
+      tone: 4,
+      meaning: 'sekolah',
+      category: 'waktu',
+      hsk: 1,
+      radicals: '木 (kayu bangunan) + 交 (bertemu/berinteraksi)',
+      parts: [
+        { char: '木', label: 'bangunan kayu' },
+        { char: '交', label: 'berinteraksi' }
+      ],
+      mnemonic: 'Bangunan kayu (木) tempat murid dan guru saling berinteraksi (交) adalah sekolah.',
+      example: { hanzi: '学校', pinyin: 'xuéxiào', meaning: 'sekolah' }
+    },
+
+    // ==================== 6. SIFAT & PERASAAN (12) ====================
+    {
+      id: 'duo',
+      hanzi: '多',
+      pinyin: 'duō',
+      pinyinPlain: 'duo',
+      tone: 1,
+      meaning: 'banyak',
+      category: 'sifat',
+      hsk: 1,
+      radicals: '夕 (senja) + 夕 (senja)',
+      parts: null,
+      mnemonic: 'Dua porsi daging/malam bertumpuk satu di atas yang lain—jumlahnya banyak.',
+      example: { hanzi: '很多', pinyin: 'hěn duō', meaning: 'sangat banyak' }
+    },
+    {
+      id: 'shao',
+      hanzi: '少',
+      pinyin: 'shǎo',
+      pinyinPlain: 'shao',
+      tone: 3,
+      meaning: 'sedikit',
+      category: 'sifat',
+      hsk: 1,
+      radicals: '小 (kecil) + garis miring pemotong',
+      parts: null,
+      mnemonic: 'Sudah kecil (小), masih dipotong miring lagi—jadinya tinggal sedikit.',
+      example: { hanzi: '多少', pinyin: 'duōshao', meaning: 'berapa banyak' }
+    },
+    {
+      id: 'gao',
+      hanzi: '高',
+      pinyin: 'gāo',
+      pinyinPlain: 'gao',
+      tone: 1,
+      meaning: 'tinggi',
+      category: 'sifat',
+      hsk: 1,
+      radicals: 'Piktogram menara bertingkat',
+      parts: null,
+      mnemonic: 'Menara beratap lancip dengan jendela atas dan gerbang tinggi di bawah.',
+      example: { hanzi: '高兴', pinyin: 'gāoxìng', meaning: 'gembira' }
+    },
+    {
+      id: 'xin-new',
+      hanzi: '新',
+      pinyin: 'xīn',
+      pinyinPlain: 'xin',
+      tone: 1,
+      meaning: 'baru',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '立/木 (kayu tegak) + 斤 (kapak)',
+      parts: null,
+      mnemonic: 'Kayu segar yang baru saja ditebang dengan kapak (斤)—masih baru.',
+      example: { hanzi: '新衣服', pinyin: 'xīn yīfu', meaning: 'baju baru' }
+    },
+    {
+      id: 'lao',
+      hanzi: '老',
+      pinyin: 'lǎo',
+      pinyinPlain: 'lao',
+      tone: 3,
+      meaning: 'tua / senior',
+      category: 'sifat',
+      hsk: 1,
+      radicals: 'Rambut tua + 匕 (tongkat jalan)',
+      parts: null,
+      mnemonic: 'Orang berambut panjang yang berjalan dibantu tongkat lengkung (匕) sudah tua.',
+      example: { hanzi: '老师', pinyin: 'lǎoshī', meaning: 'guru' }
+    },
+    {
+      id: 'kuai',
+      hanzi: '快',
+      pinyin: 'kuài',
+      pinyinPlain: 'kuai',
+      tone: 4,
+      meaning: 'cepat / gembira',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '忄 (hati) + 夬 (terobosan lancar)',
+      parts: [
+        { char: '忄', label: 'hati' },
+        { char: '夬', label: 'lancar/putus' }
+      ],
+      mnemonic: 'Hati (忄) yang memutuskan sesuatu dengan tegas dan lancar (夬) bergerak cepat.',
+      example: { hanzi: '快乐', pinyin: 'kuàilè', meaning: 'bahagia' }
+    },
+    {
+      id: 'man',
+      hanzi: '慢',
+      pinyin: 'màn',
+      pinyinPlain: 'man',
+      tone: 4,
+      meaning: 'lambat',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '忄 (hati) + 曼 (panjang berlarut)',
+      parts: null,
+      mnemonic: 'Hati (忄) yang menunda panjang dan santai (曼) bergerak lambat.',
+      example: { hanzi: '慢慢走', pinyin: 'mànmàn zǒu', meaning: 'jalan pelan-pelan' }
+    },
+    {
+      id: 'mang',
+      hanzi: '忙',
+      pinyin: 'máng',
+      pinyinPlain: 'mang',
+      tone: 2,
+      meaning: 'sibuk',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '忄 (hati) + 亡 (hilang/berlari)',
+      parts: [
+        { char: '忄', label: 'hati' },
+        { char: '亡', label: 'hilang' }
+      ],
+      mnemonic: 'Saking sibuknya sampai merasa hati dan pikiran (忄) hampir hilang (亡)!',
+      example: { hanzi: '很忙', pinyin: 'hěn máng', meaning: 'sangat sibuk' }
+    },
+    {
+      id: 'pa',
+      hanzi: '怕',
+      pinyin: 'pà',
+      pinyinPlain: 'pa',
+      tone: 4,
+      meaning: 'takut',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '忄 (hati) + 白 (putih/pucat)',
+      parts: [
+        { char: '忄', label: 'hati' },
+        { char: '白', label: 'pucat/putih' }
+      ],
+      mnemonic: 'Hati (忄) berdebar dan wajah menjadi pucat putih (白) karena takut.',
+      example: { hanzi: '不怕', pinyin: 'bú pà', meaning: 'tidak takut' }
+    },
+    {
+      id: 'an',
+      hanzi: '安',
+      pinyin: 'ān',
+      pinyinPlain: 'an',
+      tone: 1,
+      meaning: 'aman / tenang',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '宀 (atap) + 女 (perempuan)',
+      parts: [
+        { char: '宀', label: 'atap' },
+        { char: '女', label: 'perempuan' }
+      ],
+      mnemonic: 'Ada ibu atau perempuan (女) tenang di bawah atap rumah (宀)—suasana terasa aman dan damai.',
+      example: { hanzi: '安全', pinyin: 'ānquán', meaning: 'aman / keselamatan' }
+    },
+    {
+      id: 'jian',
+      hanzi: '尖',
+      pinyin: 'jiān',
+      pinyinPlain: 'jian',
+      tone: 1,
+      meaning: 'runcing / tajam',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '小 (kecil di atas) + 大 (besar di bawah)',
+      parts: [
+        { char: '小', label: 'kecil' },
+        { char: '大', label: 'besar' }
+      ],
+      mnemonic: 'Bentuk yang kecil (小) di bagian atas dan lebar besar (大) di bawah pasti ujungnya runcing.',
+      example: { hanzi: '笔尖', pinyin: 'bǐjiān', meaning: 'ujung pena' }
+    },
+    {
+      id: 'wai',
+      hanzi: '歪',
+      pinyin: 'wāi',
+      pinyinPlain: 'wai',
+      tone: 1,
+      meaning: 'miring / bengkok',
+      category: 'sifat',
+      hsk: 2,
+      radicals: '不 (tidak) + 正 (lurus/benar)',
+      parts: [
+        { char: '不', label: 'tidak' },
+        { char: '正', label: 'lurus' }
+      ],
+      mnemonic: 'Sesuatu yang tidak (不) lurus (正) berarti miring atau bengkok!',
+      example: { hanzi: '歪了', pinyin: 'wāi le', meaning: 'sudah miring' }
+    },
+
+    // ==================== 7. MAKANAN & ALAM SEKITAR (12) ====================
+    {
+      id: 'mi',
+      hanzi: '米',
+      pinyin: 'mǐ',
+      pinyinPlain: 'mi',
+      tone: 3,
+      meaning: 'beras',
+      category: 'benda',
+      hsk: 1,
+      radicals: 'Piktogram butiran beras menyebar',
+      parts: null,
+      mnemonic: 'Seperti tanda silang kayu (木) dengan empat butir beras putih di keempat sudutnya.',
+      example: { hanzi: '米饭', pinyin: 'mǐfàn', meaning: 'nasi putih' }
+    },
+    {
+      id: 'cha',
+      hanzi: '茶',
+      pinyin: 'chá',
+      pinyinPlain: 'cha',
+      tone: 2,
+      meaning: 'teh',
+      category: 'benda',
+      hsk: 1,
+      radicals: '艹 (daun) + 人 (orang) + 木 (pohon)',
+      parts: null,
+      mnemonic: 'Orang (人) berdiri di antara daun herbal (艹) dan pohon (木) memetik daun teh.',
+      example: { hanzi: '绿茶', pinyin: 'lǜchá', meaning: 'teh hijau' }
+    },
+    {
+      id: 'cai',
+      hanzi: '菜',
+      pinyin: 'cài',
+      pinyinPlain: 'cai',
+      tone: 4,
+      meaning: 'sayur / masakan',
+      category: 'benda',
+      hsk: 1,
+      radicals: '艹 (tumbuhan) + 采 (memetik)',
+      parts: [
+        { char: '艹', label: 'tumbuhan' },
+        { char: '采', label: 'memetik' }
+      ],
+      mnemonic: 'Tumbuhan hijau (艹) yang dipetik segar (采) untuk dimasak menjadi sayur.',
+      example: { hanzi: '点菜', pinyin: 'diǎn cài', meaning: 'memesan makanan' }
+    },
+    {
+      id: 'yu-fish',
+      hanzi: '鱼',
+      pinyin: 'yú',
+      pinyinPlain: 'yu',
+      tone: 2,
+      meaning: 'ikan',
+      category: 'benda',
+      hsk: 2,
+      radicals: 'Kepala ikan + badan bersisik (田) + ekor datar',
+      parts: null,
+      mnemonic: 'Kepala runcing di atas, badan kotak bersisik (田) di tengah, dan ekor rata di bawah.',
+      example: { hanzi: '吃鱼', pinyin: 'chī yú', meaning: 'makan ikan' }
+    },
+    {
+      id: 'xian',
+      hanzi: '鲜',
+      pinyin: 'xiān',
+      pinyinPlain: 'xian',
+      tone: 1,
+      meaning: 'segar / lezat',
+      category: 'benda',
+      hsk: 2,
+      radicals: '鱼 (ikan) + 羊 (domba)',
+      parts: [
+        { char: '鱼', label: 'ikan' },
+        { char: '羊', label: 'domba' }
+      ],
+      mnemonic: 'Perpaduan daging ikan (鱼) dan domba (羊) yang baru dimasak menghasilkan rasa sangat segar dan lezat.',
+      example: { hanzi: '新鲜', pinyin: 'xīnxiān', meaning: 'segar' }
+    },
+    {
+      id: 'hua',
+      hanzi: '花',
+      pinyin: 'huā',
+      pinyinPlain: 'hua',
+      tone: 1,
+      meaning: 'bunga',
+      category: 'benda',
+      hsk: 2,
+      radicals: '艹 (tumbuhan) + 化 (berubah)',
+      parts: [
+        { char: '艹', label: 'tumbuhan' },
+        { char: '化', label: 'berubah' }
+      ],
+      mnemonic: 'Tumbuhan (艹) yang berubah (化) mekar indah menjadi bunga.',
+      example: { hanzi: '开花', pinyin: 'kāihuā', meaning: 'berbunga / mekar' }
+    },
+    {
+      id: 'cao',
+      hanzi: '草',
+      pinyin: 'cǎo',
+      pinyinPlain: 'cao',
+      tone: 3,
+      meaning: 'rumput',
+      category: 'benda',
+      hsk: 2,
+      radicals: '艹 (tumbuhan) + 早 (pagi/bunyi cao)',
+      parts: [
+        { char: '艹', label: 'tumbuhan' },
+        { char: '早', label: 'pagi' }
+      ],
+      mnemonic: 'Tumbuhan pendek (艹) yang bermandikan embun pagi (早) adalah rumput.',
+      example: { hanzi: '草地', pinyin: 'cǎodì', meaning: 'padang rumput' }
+    },
+    {
+      id: 'he-river',
+      hanzi: '河',
+      pinyin: 'hé',
+      pinyinPlain: 'he',
+      tone: 2,
+      meaning: 'sungai',
+      category: 'benda',
+      hsk: 2,
+      radicals: '氵 (tiga tetes air) + 可 (dapat/bunyi ke)',
+      parts: [
+        { char: '氵', label: 'air' },
+        { char: '可', label: 'dapat/bunyi' }
+      ],
+      mnemonic: 'Aliran air (氵) besar yang dapat (可) diseberangi perahu adalah sungai.',
+      example: { hanzi: '黄河', pinyin: 'Huáng Hé', meaning: 'Sungai Kuning' }
+    },
+    {
+      id: 'hai',
+      hanzi: '海',
+      pinyin: 'hǎi',
+      pinyinPlain: 'hai',
+      tone: 3,
+      meaning: 'laut',
+      category: 'benda',
+      hsk: 2,
+      radicals: '氵 (air) + 每 (setiap)',
+      parts: [
+        { char: '氵', label: 'air' },
+        { char: '每', label: 'setiap' }
+      ],
+      mnemonic: 'Tempat berkumpulnya setiap (每) tetes air (氵) dari seluruh sungai—lautan luas.',
+      example: { hanzi: '海边', pinyin: 'hǎibiān', meaning: 'tepi pantai / laut' }
+    },
+    {
+      id: 'lei',
+      hanzi: '泪',
+      pinyin: 'lèi',
+      pinyinPlain: 'lei',
+      tone: 4,
+      meaning: 'air mata',
+      category: 'benda',
+      hsk: 2,
+      radicals: '氵 (air) + 目 (mata)',
+      parts: [
+        { char: '氵', label: 'air' },
+        { char: '目', label: 'mata' }
+      ],
+      mnemonic: 'Air (氵) yang menetes keluar dari mata (目) tentu saja air mata!',
+      example: { hanzi: '眼泪', pinyin: 'yǎnlèi', meaning: 'air mata' }
+    },
+    {
+      id: 'yan',
+      hanzi: '炎',
+      pinyin: 'yán',
+      pinyinPlain: 'yan',
+      tone: 2,
+      meaning: 'panas terik / radang',
+      category: 'benda',
+      hsk: 2,
+      radicals: '火 (api) + 火 (api)',
+      parts: [
+        { char: '火', label: 'api' },
+        { char: '火', label: 'api' }
+      ],
+      mnemonic: 'Dua api (火) bertumpuk ke atas menghasilkan hawa panas terik atau peradangan.',
+      example: { hanzi: '发炎', pinyin: 'fāyán', meaning: 'meradang / infeksi' }
+    },
+    {
+      id: 'shu',
+      hanzi: '书',
+      pinyin: 'shū',
+      pinyinPlain: 'shu',
+      tone: 1,
+      meaning: 'buku',
+      category: 'benda',
+      hsk: 1,
+      radicals: 'Rak bertingkat + garis punggung buku + titik pena',
+      parts: null,
+      mnemonic: 'Tumpukan lembar kertas berjilid rapi dengan satu titik tinta pena di sudut kanan atas.',
+      example: { hanzi: '书包', pinyin: 'shūbāo', meaning: 'tas sekolah' }
+    },
+
+    // ==================== 8. PERCAKAPAN INTI (12) ====================
+    {
+      id: 'ni',
+      hanzi: '你',
+      pinyin: 'nǐ',
+      pinyinPlain: 'ni',
+      tone: 3,
+      meaning: 'kamu',
+      category: 'harian',
+      hsk: 1,
+      radicals: '亻 (orang) + 尔 (engkau)',
+      parts: [
+        { char: '亻', label: 'orang' },
+        { char: '尔', label: 'engkau' }
+      ],
+      mnemonic: 'Seseorang (亻) yang berdiri tepat di hadapanmu—kamu.',
+      example: { hanzi: '你好吗', pinyin: 'nǐ hǎo ma', meaning: 'apa kabar?' }
+    },
+    {
+      id: 'wo',
+      hanzi: '我',
+      pinyin: 'wǒ',
+      pinyinPlain: 'wo',
+      tone: 3,
+      meaning: 'saya / aku',
+      category: 'harian',
+      hsk: 1,
+      radicals: '手 (tangan) + 戈 (tombak)',
+      parts: null,
+      mnemonic: 'Sosok yang memegang tombak penjaga untuk membela diri sendiri—saya.',
+      example: { hanzi: '我是', pinyin: 'wǒ shì', meaning: 'saya adalah' }
+    },
+    {
+      id: 'ta-he',
+      hanzi: '他',
+      pinyin: 'tā',
+      pinyinPlain: 'ta',
+      tone: 1,
+      meaning: 'dia (laki-laki)',
+      category: 'harian',
+      hsk: 1,
+      radicals: '亻 (orang) + 也 (juga)',
+      parts: [
+        { char: '亻', label: 'orang' },
+        { char: '也', label: 'juga' }
+      ],
+      mnemonic: 'Orang (亻) lain yang juga (也) ada di sana—dia (pria/umum).',
+      example: { hanzi: '他们', pinyin: 'tāmen', meaning: 'mereka' }
+    },
+    {
+      id: 'ta-she',
+      hanzi: '她',
+      pinyin: 'tā',
+      pinyinPlain: 'ta',
+      tone: 1,
+      meaning: 'dia (perempuan)',
+      category: 'harian',
+      hsk: 1,
+      radicals: '女 (perempuan) + 也 (juga)',
+      parts: [
+        { char: '女', label: 'perempuan' },
+        { char: '也', label: 'juga' }
+      ],
+      mnemonic: 'Sama seperti 他, tetapi memakai radikal perempuan (女) untuk dia perempuan.',
+      example: { hanzi: '她是我朋友', pinyin: 'tā shì wǒ péngyou', meaning: 'dia teman saya' }
+    },
+    {
+      id: 'shi-be',
+      hanzi: '是',
+      pinyin: 'shì',
+      pinyinPlain: 'shi',
+      tone: 4,
+      meaning: 'adalah / benar',
+      category: 'harian',
+      hsk: 1,
+      radicals: '日 (matahari/jelas) + 正 (lurus/benar)',
+      parts: null,
+      mnemonic: 'Di bawah cahaya matahari (日), hal yang lurus benar (正) pasti terungkap apa adanya (adalah).',
+      example: { hanzi: '是的', pinyin: 'shì de', meaning: 'ya, benar' }
+    },
+    {
+      id: 'bu',
+      hanzi: '不',
+      pinyin: 'bù',
+      pinyinPlain: 'bu',
+      tone: 4,
+      meaning: 'tidak / bukan',
+      category: 'harian',
+      hsk: 1,
+      radicals: 'Garis batas atas + akar menolak ke bawah',
+      parts: null,
+      mnemonic: 'Tunas yang terhalang garis langit di atas sehingga tidak bisa menembus—tidak.',
+      example: { hanzi: '不知道', pinyin: 'bù zhīdào', meaning: 'tidak tahu' }
+    },
+    {
+      id: 'you',
+      hanzi: '有',
+      pinyin: 'yǒu',
+      pinyinPlain: 'you',
+      tone: 3,
+      meaning: 'punya / ada',
+      category: 'harian',
+      hsk: 1,
+      radicals: 'Tangan meraih + 月 (daging/bulan)',
+      parts: null,
+      mnemonic: 'Tangan yang sedang menggenggam sepotong daging atau bulan (月)—artinya memiliki.',
+      example: { hanzi: '有时间', pinyin: 'yǒu shíjiān', meaning: 'ada waktu' }
+    },
+    {
+      id: 'zai',
+      hanzi: '在',
+      pinyin: 'zài',
+      pinyinPlain: 'zai',
+      tone: 4,
+      meaning: 'berada di / sedang',
+      category: 'harian',
+      hsk: 1,
+      radicals: 'Tunas muncul + 土 (tanah)',
+      parts: null,
+      mnemonic: 'Tunas yang menancap kuat di atas tanah (土) menandakan keberadaan di suatu tempat.',
+      example: { hanzi: '在家', pinyin: 'zài jiā', meaning: 'berada di rumah' }
+    },
+    {
+      id: 'ma-q',
+      hanzi: '吗',
+      pinyin: 'ma',
+      pinyinPlain: 'ma',
+      tone: 5,
+      meaning: 'apakah (kata tanya)',
+      category: 'harian',
+      hsk: 1,
+      radicals: '口 (mulut) + 马 (kuda / bunyi ma)',
+      parts: [
+        { char: '口', label: 'mulut' },
+        { char: '马', label: 'bunyi ma' }
+      ],
+      mnemonic: 'Mulut (口) membuka kalimat dengan bunyi "ma" (马) di akhir untuk bertanya apakah.',
+      example: { hanzi: '忙吗', pinyin: 'máng ma', meaning: 'apakah sibuk?' }
+    },
+    {
+      id: 'hua-speech',
+      hanzi: '话',
+      pinyin: 'huà',
+      pinyinPlain: 'hua',
+      tone: 4,
+      meaning: 'perkataan / bahasa',
+      category: 'harian',
+      hsk: 1,
+      radicals: '讠 (ucapan) + 舌 (lidah)',
+      parts: [
+        { char: '讠', label: 'ucapan' },
+        { char: '舌', label: 'lidah' }
+      ],
+      mnemonic: 'Ucapan (讠) yang dihasilkan oleh gerakan lidah (舌) adalah perkataan atau bahasa.',
+      example: { hanzi: '普通话', pinyin: 'Pǔtōnghuà', meaning: 'bahasa Mandarin' }
+    },
+    {
+      id: 'cong',
+      hanzi: '从',
+      pinyin: 'cóng',
+      pinyinPlain: 'cong',
+      tone: 2,
+      meaning: 'dari / mengikuti',
+      category: 'harian',
+      hsk: 2,
+      radicals: '人 (orang) + 人 (orang)',
+      parts: [
+        { char: '人', label: 'orang depan' },
+        { char: '人', label: 'orang belakang' }
+      ],
+      mnemonic: 'Dua orang (人) berjalan beriringan: satu mengikuti dari belakang yang lain.',
+      example: { hanzi: '从家出发', pinyin: 'cóng jiā chūfā', meaning: 'berangkat dari rumah' }
+    },
+    {
+      id: 'ai',
+      hanzi: '爱',
+      pinyin: 'ài',
+      pinyinPlain: 'ai',
+      tone: 4,
+      meaning: 'cinta / sayang',
+      category: 'harian',
+      hsk: 1,
+      radicals: 'Tangan melindungi + 冖 (atap) + 友 (sahabat)',
+      parts: null,
+      mnemonic: 'Tangan penuh kasih di atas atap yang menaungi sahabat (友)—rasa sayang dan cinta.',
+      example: { hanzi: '我爱你', pinyin: 'wǒ ài nǐ', meaning: 'aku cinta kamu' }
+    }
+  ];
+})();
