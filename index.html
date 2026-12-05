@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HanziKu — Latihan Hafal Hanzi Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="seal-stamp" aria-hidden="true">汉</span>
+        <div class="brand-text">
+          <span class="brand-name">HanziKu</span>
+          <span class="brand-sub">Studio Hafal Aksara</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" id="navTabs" role="tablist" aria-label="Mode latihan">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="tebak">Tebak</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="cocokkan">Cocokkan</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="rakit">Rakit</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="kartu">Kartu &amp; Tulis</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="sejarah">Asal-Usul</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="kamus">Kamus</button>
+      </nav>
+
+      <div class="header-metrics">
+        <div class="metric-pill metric-streak" id="streakBadge" title="Rangkaian hari latihan berturut-turut">
+          <span aria-hidden="true">🔥</span>
+          <span id="streakCount">0 hari</span>
+        </div>
+        <div class="metric-pill metric-mastery" id="masteryBadge" title="Jumlah Hanzi yang sudah hafal">
+          <span id="masteryCountText">0/96 Hafal</span>
+        </div>
+        <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Suara aktif" title="Aktifkan atau bisukan suara">
+          <span id="soundToggleIcon" aria-hidden="true">🔊</span>
+          <span class="sound-label" id="soundToggleLabel">Suara</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="deck-strip" id="deckFilterBar" aria-label="Pilih topik Hanzi">
+    <div class="deck-strip-inner" id="deckPills"></div>
+  </section>
+
+  <main class="main-shell">
+    <!-- ==================== MODE 1: TEBAK (ADAPTIVE QUIZ) ==================== -->
+    <section id="view-tebak" class="view-panel is-active" aria-label="Mode Tebak Hanzi">
+      <div class="subbar">
+        <div class="segmented" id="tebakSubModes" role="group" aria-label="Tipe kuis tebak">
+          <button type="button" class="seg-btn is-active" data-submode="hanzi-to-meaning">Hanzi ke Arti</button>
+          <button type="button" class="seg-btn" data-submode="meaning-to-hanzi">Arti ke Hanzi</button>
+          <button type="button" class="seg-btn" data-submode="audio-to-hanzi">Suara ke Hanzi</button>
+        </div>
+
+        <div class="subbar-right">
+          <label class="toggle-chip">
+            <input type="checkbox" id="autoSpeakToggle" checked>
+            <span>Suara otomatis</span>
+          </label>
+          <div class="combo-pill" id="tebakComboBadge">Kombo 0x</div>
+        </div>
+      </div>
+
+      <div class="round-progress-row">
+        <span class="round-progress-label" id="tebakProgressText">Soal 1/10</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="tebakProgressFill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <div id="tebakEmptyState" class="empty-card is-hidden">
+        <h3>Belum ada Hanzi di filter ini</h3>
+        <p>Pilih topik lain atau mainkan "Semua" terlebih dahulu agar sistem mengenali huruf yang masih sulit bagimu.</p>
+      </div>
+
+      <div id="tebakActiveCard" class="quiz-stage">
+        <div class="prompt-area" id="tebakPromptBox"></div>
+
+        <div class="hint-row">
+          <button type="button" class="btn-ghost" id="tebakHintBtn">
+            Petunjuk <kbd>H</kbd>
+          </button>
+          <span class="hint-level-note" id="tebakHintLevel"></span>
+        </div>
+
+        <div id="tebakHintReveal" class="hint-reveal is-hidden" aria-live="polite"></div>
+
+        <div class="options-grid" id="tebakOptionsGrid" role="group" aria-label="Pilihan jawaban"></div>
+
+        <div id="tebakRevealPanel" class="reveal-panel is-hidden" aria-live="polite"></div>
+      </div>
+
+      <div id="tebakSummaryCard" class="summary-card is-hidden">
+        <h2>Ronde selesai</h2>
+        <p class="summary-lead">Setiap pengulangan kecil melatih matamu mengenali pola radikal lebih cepat.</p>
+
+        <div class="summary-stats">
+          <div class="stat-tile">
+            <span class="stat-val" id="summaryScoreValue">0/10</span>
+            <span class="stat-lbl">Benar</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="summaryAccuracyValue">0%</span>
+            <span class="stat-lbl">Akurasi</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="summaryXpValue">+0 XP</span>
+            <span class="stat-lbl">Pengalaman</span>
+          </div>
+        </div>
+
+        <div id="summaryMistakesList" class="mistakes-box"></div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="summaryNewRoundBtn">Main ronde baru</button>
+          <button type="button" class="btn-secondary is-hidden" id="summaryRetryMistakesBtn">Latih ulang yang salah</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: COCOKKAN (MATCH BOARD) ==================== -->
+    <section id="view-cocokkan" class="view-panel" aria-label="Mode Cocokkan Pasangan">
+      <div class="subbar">
+        <div class="match-stats-bar">
+          <div class="stat-chip">Waktu <strong id="matchTimer">00:00</strong></div>
+          <div class="stat-chip">Sisa <strong id="matchPairsLeft">6</strong></div>
+          <div class="stat-chip">Kombo <strong id="matchCombo">0x</strong></div>
+        </div>
+
+        <div class="subbar-right">
+          <label class="toggle-chip">
+            <input type="checkbox" id="matchPinyinToggle">
+            <span>Tampilkan Pinyin</span>
+          </label>
+          <button type="button" class="btn-secondary" id="matchRestartBtn">Ronde baru</button>
+        </div>
+      </div>
+
+      <p class="mode-guide">Pilih satu kartu Hanzi lalu pasangkan dengan artinya dalam bahasa Indonesia.</p>
+
+      <div id="matchBoard" class="match-grid" role="group" aria-label="Papan cocokkan Hanzi dan arti"></div>
+
+      <div id="matchSummary" class="summary-card is-hidden">
+        <h2>Papan bersih!</h2>
+        <p class="summary-lead">Matamu makin peka membedakan bentuk huruf yang mirip.</p>
+        <div class="summary-stats">
+          <div class="stat-tile">
+            <span class="stat-val" id="matchSummaryTime">00:00</span>
+            <span class="stat-lbl">Waktu selesai</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="matchSummaryMistakes">0</span>
+            <span class="stat-lbl">Salah tebak</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="matchSummaryCombo">0x</span>
+            <span class="stat-lbl">Kombo terbaik</span>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn-primary" id="matchNextRoundBtn">Ronde berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: RAKIT (RADICAL ASSEMBLY) ==================== -->
+    <section id="view-rakit" class="view-panel" aria-label="Mode Rakit Radikal">
+      <div class="subbar">
+        <div>
+          <span class="round-progress-label" id="rakitProgressText">Tantangan 1</span>
+        </div>
+        <div class="subbar-right">
+          <button type="button" class="btn-ghost" id="rakitHintBtn">Petunjuk cerita</button>
+          <button type="button" class="btn-ghost" id="rakitRevealAnswerBtn">Lihat jawaban</button>
+        </div>
+      </div>
+
+      <div id="rakitFallbackNotice" class="info-banner is-hidden"></div>
+
+      <div class="rakit-stage">
+        <div class="rakit-target-header">
+          <span class="rakit-clue-label">Gabungkan dua komponen pembentuk kata:</span>
+          <div class="rakit-target-row">
+            <h2 class="rakit-meaning" id="rakitTargetMeaning">terang</h2>
+            <span class="pinyin-badge" id="rakitTargetPinyin">míng</span>
+            <button type="button" class="audio-pill-btn" id="rakitSpeakBtn" aria-label="Putar pelafalan">🔊 Dengar</button>
+          </div>
+        </div>
+
+        <div class="rakit-equation" aria-live="polite">
+          <button type="button" class="rakit-slot" id="rakitSlot0" aria-label="Slot komponen pertama">
+            <span class="slot-placeholder">Bagian 1</span>
+          </button>
+          <span class="eq-operator" aria-hidden="true">+</span>
+          <button type="button" class="rakit-slot" id="rakitSlot1" aria-label="Slot komponen kedua">
+            <span class="slot-placeholder">Bagian 2</span>
+          </button>
+          <span class="eq-operator" aria-hidden="true">=</span>
+          <div class="tianzi-ge tianzi-sm rakit-result" id="rakitResultBox">
+            <span class="hanzi-glyph">?</span>
+          </div>
+        </div>
+
+        <div class="rakit-pool-label">Pilih 2 keping komponen di bawah ini:</div>
+        <div class="rakit-pool" id="rakitTilePool"></div>
+
+        <div id="rakitFeedback" class="reveal-panel is-hidden" aria-live="polite"></div>
+
+        <div class="rakit-next-wrap">
+          <button type="button" class="btn-primary is-hidden" id="rakitNextBtn">Tantangan berikutnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 4: KARTU & TULIS (FLASHCARD + TRACE) ==================== -->
+    <section id="view-kartu" class="view-panel" aria-label="Mode Kartu Hafalan dan Latihan Tulis">
+      <div class="subbar">
+        <div class="subbar-left">
+          <span class="round-progress-label" id="fcCounterText">Kartu 1 / 96</span>
+          <span class="mastery-tag" id="fcMasteryBadge">Baru</span>
+        </div>
+        <div class="subbar-right">
+          <label class="toggle-chip">
+            <input type="checkbox" id="fcShowPinyinToggle" checked>
+            <span>Pinyin di depan</span>
+          </label>
+          <button type="button" class="btn-secondary" id="fcShuffleBtn">Acak kartu</button>
+        </div>
+      </div>
+
+      <div class="kartu-layout">
+        <div class="kartu-col">
+          <div class="flashcard-scene">
+            <div class="flashcard-card" id="flashcardContainer" role="button" tabindex="0" aria-label="Balik kartu hafalan">
+              <div class="flashcard-inner" id="flashcardInner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="tianzi-ge tianzi-lg">
+                    <span class="hanzi-glyph" id="fcFrontHanzi">明</span>
+                  </div>
+                  <div class="fc-front-meta">
+                    <span class="pinyin-badge" id="fcFrontPinyin">míng</span>
+                    <button type="button" class="audio-pill-btn" id="fcSpeakBtn" aria-label="Dengarkan pelafalan">🔊 Dengar <kbd>A</kbd></button>
+                  </div>
+                  <p class="flip-tip">Klik kartu atau tekan <kbd>Spasi</kbd> untuk lihat arti</p>
+                </div>
+
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-back-top">
+                    <div>
+                      <h3 class="fc-back-meaning" id="fcBackMeaning">terang / cerah</h3>
+                      <span class="tag-chip formation-chip" id="fcBackFormation">Gabungan Makna</span>
+                    </div>
+                    <div class="fc-back-audio">
+                      <span class="pinyin-badge" id="fcBackPinyin">míng</span>
+                      <button type="button" class="audio-pill-btn" id="fcBackSpeakBtn">🔊</button>
+                    </div>
+                  </div>
+                  <div class="fc-back-section">
+                    <span class="detail-label">Komponen radikal</span>
+                    <p id="fcBackRadicals"></p>
+                  </div>
+                  <div class="fc-back-section">
+                    <span class="detail-label">Filosofi terciptanya</span>
+                    <p id="fcBackPhilosophy"></p>
+                  </div>
+                  <div class="fc-back-section">
+                    <span class="detail-label">Cerita ingat &amp; contoh</span>
+                    <p id="fcBackMnemonic"></p>
+                    <p class="fc-back-example-line" id="fcBackExample"></p>
+                  </div>
+                  <div class="fc-back-footer">
+                    <button type="button" class="link-btn" id="fcOpenDetailBtn">Baca sejarah lengkap</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-nav-row">
+            <button type="button" class="btn-ghost" id="fcPrevBtn">Sebelumnya</button>
+            <div class="srs-actions" role="group" aria-label="Tandai penguasaan kartu">
+              <button type="button" class="srs-btn srs-forgot" id="fcRateForgotBtn">Belum hafal</button>
+              <button type="button" class="srs-btn srs-unsure" id="fcRateUnsureBtn">Ragu</button>
+              <button type="button" class="srs-btn srs-known" id="fcRateKnownBtn">Hafal</button>
+            </div>
+            <button type="button" class="btn-ghost" id="fcNextBtn">Berikutnya</button>
+          </div>
+        </div>
+
+        <div class="trace-col">
+          <div class="trace-header">
+            <div>
+              <h3>Papan Tulis Goresan</h3>
+              <p>Tiru bentuk huruf untuk memperkuat ingatan otot tangan.</p>
+            </div>
+            <div class="trace-controls">
+              <label class="toggle-chip">
+                <input type="checkbox" id="traceGhostToggle" checked>
+                <span>Bayangan</span>
+              </label>
+              <button type="button" class="btn-ghost" id="traceClearBtn">Hapus</button>
+            </div>
+          </div>
+          <div class="trace-pad-wrap tianzi-ge tianzi-pad">
+            <canvas id="traceCanvas" aria-label="Kanvas latihan menulis Hanzi"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 5: ASAL-USUL & FILOSOFI ==================== -->
+    <section id="view-sejarah" class="view-panel" aria-label="Sejarah dan Filosofi Hanzi">
+      <div class="sejarah-intro">
+        <div class="sejarah-intro-head">
+          <div>
+            <h2>Bagaimana Hanzi Tercipta (Prinsip 六书 / Liùshū)</h2>
+            <p class="dash-sub">Hanzi bukan coretan acak—mayoritas lahir dari gambar alam, simbol abstrak, perpaduan makna, dan pinjaman bunyi sejak Tulang Ramalan (~1200 SM). Klik salah satu prinsip di bawah untuk memfilter daftar aksara.</p>
+          </div>
+        </div>
+        <div class="formation-overview-grid" id="sejarahFormationCards"></div>
+      </div>
+
+      <div class="kamus-toolbar">
+        <input type="search" id="sejarahSearchInput" class="search-input" placeholder="Cari hanzi, pinyin, arti, atau kata kunci sejarah (contoh: tulang ramalan, matahari)..." aria-label="Cari asal-usul Hanzi">
+        <div class="status-pills" id="sejarahFilterPills" role="group" aria-label="Filter prinsip pembentukan Hanzi">
+          <button type="button" class="pill-btn is-active" data-formation="all">Semua</button>
+          <button type="button" class="pill-btn" data-formation="pictograph">象形 Piktogram</button>
+          <button type="button" class="pill-btn" data-formation="ideograph">指事 Ideogram</button>
+          <button type="button" class="pill-btn" data-formation="compound">会意 Gabungan Makna</button>
+          <button type="button" class="pill-btn" data-formation="phonosemantic">形声 Bentuk + Bunyi</button>
+          <button type="button" class="pill-btn" data-formation="loan">假借 Pinjaman Bunyi</button>
+        </div>
+      </div>
+
+      <div class="kamus-count-row">
+        <span id="sejarahCountLabel">Menampilkan 96 asal-usul aksara</span>
+      </div>
+
+      <div id="sejarahGrid" class="sejarah-grid"></div>
+    </section>
+
+    <!-- ==================== MODE 6: KAMUS & PROGRES ==================== -->
+    <section id="view-kamus" class="view-panel" aria-label="Kamus Hanzi dan Progres Belajar">
+      <div class="kamus-dashboard">
+        <div class="dash-top">
+          <div>
+            <h2>Peta Penguasaan Hanzi</h2>
+            <p class="dash-sub">Pantau aksara yang sudah melekat dan tambahkan catatan aksara barumu sendiri.</p>
+          </div>
+          <div class="dash-actions">
+            <button type="button" class="btn-primary" id="openAddHanziBtn">+ Tambah Hanzi</button>
+            <button type="button" class="btn-ghost btn-danger-text" id="resetProgressBtn">Reset progres</button>
+          </div>
+        </div>
+
+        <div class="stacked-bar" aria-label="Distribusi penguasaan">
+          <div class="stack-seg stack-hafal" id="statsBarHafal" style="width: 0%" title="Hafal"></div>
+          <div class="stack-seg stack-familiar" id="statsBarFamiliar" style="width: 0%" title="Familiar"></div>
+          <div class="stack-seg stack-belajar" id="statsBarBelajar" style="width: 0%" title="Belajar"></div>
+          <div class="stack-seg stack-baru" id="statsBarBaru" style="width: 100%" title="Baru"></div>
+        </div>
+
+        <div class="dash-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-val" id="statsMasteredTotal">0 / 96</span>
+            <span class="stat-lbl">Sudah hafal</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="statsAccuracy">0%</span>
+            <span class="stat-lbl">Akurasi kuis</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="statsStreak">0 hari</span>
+            <span class="stat-lbl">Konsistensi</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-val" id="statsXp">0 XP</span>
+            <span class="stat-lbl">Total poin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kamus-toolbar">
+        <input type="search" id="kamusSearchInput" class="search-input" placeholder="Cari hanzi, pinyin (contoh: ming), atau arti..." aria-label="Cari di kamus">
+        <div class="status-pills" id="kamusStatusFilters" role="group" aria-label="Filter status hafalan">
+          <button type="button" class="pill-btn is-active" data-status="all">Semua</button>
+          <button type="button" class="pill-btn" data-status="weak">Sering salah</button>
+          <button type="button" class="pill-btn" data-status="0">Baru</button>
+          <button type="button" class="pill-btn" data-status="1">Belajar</button>
+          <button type="button" class="pill-btn" data-status="2">Familiar</button>
+          <button type="button" class="pill-btn" data-status="3">Hafal</button>
+        </div>
+      </div>
+
+      <div class="kamus-count-row">
+        <span id="kamusCountLabel">Menampilkan 96 aksara</span>
+      </div>
+
+      <div id="kamusGrid" class="kamus-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL DETAIL HANZI ==================== -->
+  <div id="detailModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="detailMeaning">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="detailCloseBtn" aria-label="Tutup detail">✕</button>
+      <div class="detail-top">
+        <div class="tianzi-ge tianzi-md">
+          <span class="hanzi-glyph" id="detailHanzi">明</span>
+        </div>
+        <div class="detail-head-info">
+          <div class="detail-badges">
+            <span class="tag-chip" id="detailCategory">Alam</span>
+            <span class="tag-chip" id="detailHsk">HSK 1</span>
+            <span class="tag-chip formation-chip" id="detailFormation">Gabungan Makna</span>
+          </div>
+          <h3 id="detailMeaning">terang / cerah</h3>
+          <div class="detail-audio-row">
+            <span class="pinyin-badge" id="detailPinyin">míng</span>
+            <button type="button" class="audio-pill-btn" id="detailSpeakBtn">🔊 Dengar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-origin-box" id="detailOriginBox">
+          <div class="origin-meta-row">
+            <span class="origin-era" id="detailEra">Tulang Ramalan</span>
+            <span class="trad-pill is-hidden" id="detailTradRow"></span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Sejarah terciptanya</span>
+            <p id="detailHistory"></p>
+          </div>
+          <div class="philosophy-callout" id="detailPhilosophy"></div>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label">Susunan radikal</span>
+          <p id="detailRadicals"></p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label">Cerita pengingat</span>
+          <p id="detailMnemonic"></p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label">Contoh pemakaian</span>
+          <p id="detailExample"></p>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label">Status penguasaan (<span id="detailStatsText"></span>)</span>
+          <div class="mastery-switch" id="detailMasteryButtons">
+            <button type="button" class="pill-btn" data-level="0">Baru</button>
+            <button type="button" class="pill-btn" data-level="1">Belajar</button>
+            <button type="button" class="pill-btn" data-level="2">Familiar</button>
+            <button type="button" class="pill-btn" data-level="3">Hafal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-ghost btn-danger-text is-hidden" id="detailDeleteCustomBtn">Hapus kartu buatan sendiri</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH HANZI ==================== -->
+  <div id="addHanziModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="addHanziCloseBtn" aria-label="Tutup form">✕</button>
+      <h2 id="addModalTitle">Tambah Hanzi Sendiri</h2>
+      <p class="modal-sub">Masukkan aksara yang ingin kamu latih ke dalam dek pribadimu.</p>
+
+      <form id="addHanziForm" class="add-form" novalidate>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Karakter Hanzi *</span>
+            <input type="text" id="inputHanzi" maxlength="4" placeholder="Contoh: 爱" required>
+          </label>
+          <label class="field">
+            <span>Pinyin *</span>
+            <input type="text" id="inputPinyin" maxlength="20" placeholder="Contoh: ài" required>
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Nada (1–5)</span>
+            <select id="inputTone">
+              <option value="1">Nada 1 (datar ˉ)</option>
+              <option value="2">Nada 2 (naik ˊ)</option>
+              <option value="3">Nada 3 (turun-naik ˇ)</option>
+              <option value="4" selected>Nada 4 (turun tajam ˋ)</option>
+              <option value="5">Nada 5 (netral)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Arti Bahasa Indonesia *</span>
+            <input type="text" id="inputMeaning" maxlength="40" placeholder="Contoh: cinta / sayang" required>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Komponen / Radikal (opsional)</span>
+          <input type="text" id="inputRadicals" maxlength="60" placeholder="Contoh: 爪 (tangan) + 友 (teman)">
+        </label>
+
+        <label class="field">
+          <span>Cerita pengingat (opsional)</span>
+          <textarea id="inputMnemonic" rows="2" maxlength="160" placeholder="Cerita singkat agar mudah diingat..."></textarea>
+        </label>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>Contoh kata</span>
+            <input type="text" id="inputExampleHanzi" maxlength="20" placeholder="咖啡">
+          </label>
+          <label class="field">
+            <span>Pinyin contoh</span>
+            <input type="text" id="inputExamplePinyin" maxlength="30" placeholder="kāfēi">
+          </label>
+          <label class="field">
+            <span>Arti contoh</span>
+            <input type="text" id="inputExampleMeaning" maxlength="30" placeholder="kopi">
+          </label>
+        </div>
+
+        <p id="addFormError" class="form-error is-hidden" role="alert"></p>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-ghost" id="cancelAddHanziBtn">Batal</button>
+          <button type="submit" class="btn-primary">Simpan ke dek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data/hanzi.js"></script>
+  <script src="data/origins.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
