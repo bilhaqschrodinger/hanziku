@@ -6,6 +6,8 @@
   const CATEGORIES = window.HANZI_CATEGORIES || [];
   const ORIGINS = window.HANZI_ORIGINS || {};
   const FORMATIONS = window.HANZI_FORMATIONS || {};
+  const CONVERSATIONS = window.HANZI_CONVERSATIONS || [];
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   const state = {
     mode: 'tebak',
@@ -66,6 +68,23 @@
     sejarah: {
       query: '',
       formation: 'all'
+    },
+
+    conv: {
+      activeScenarioId: null,
+      replyMode: 'choice', // 'choice' | 'builder'
+      showPinyin: true,
+      showMeaning: true,
+      autoSpeak: true,
+      turnIndex: 0,
+      messages: [],
+      currentOptions: [],
+      builderBank: [],
+      builderSelected: [],
+      finished: false,
+      mistakes: 0,
+      recognizing: false,
+      advanceTimerId: null
     }
   };
 
@@ -263,7 +282,10 @@
       panel.classList.toggle('is-active', panel.id === 'view-' + mode);
     });
 
-    $('deckFilterBar').classList.toggle('is-hidden', mode === 'kamus' || mode === 'sejarah');
+    $('deckFilterBar').classList.toggle(
+      'is-hidden',
+      mode === 'kamus' || mode === 'sejarah' || mode === 'percakapan'
+    );
 
     if (mode === 'tebak' && state.tebak.batch.length === 0) {
       startTebakRound();
@@ -274,6 +296,12 @@
     } else if (mode === 'kartu') {
       initKartuDeck(false);
       resizeTraceCanvas();
+    } else if (mode === 'percakapan') {
+      if (state.conv.activeScenarioId) {
+        renderConvRoom();
+      } else {
+        renderConvPicker();
+      }
     } else if (mode === 'sejarah') {
       renderSejarahView();
     } else if (mode === 'kamus') {
@@ -1297,7 +1325,636 @@
     canvas.addEventListener('pointercancel', finishStroke);
   }
 
-  // ==================== MODE 5: ASAL-USUL & FILOSOFI ====================
+  // ==================== MODE 5: PERCAKAPAN HARIAN ====================
+  function getCharLookupMap() {
+    const map = new Map();
+    Store.getAllCharacters().forEach(function (item) {
+      if (item.hanzi && !map.has(item.hanzi)) {
+        map.set(item.hanzi, item);
+      }
+    });
+    return map;
+  }
+
+  function renderInteractiveHanzi(text) {
+    const charMap = getCharLookupMap();
+    return Array.from(String(text || ''))
+      .map(function (ch) {
+        const match = charMap.get(ch);
+        if (match) {
+          return (
+            '<button type="button" class="inline-hanzi-btn" data-char-id="' +
+            escapeHtml(match.id) +
+            '" title="' +
+            escapeHtml(match.pinyin + ' — ' + match.meaning + ' (klik untuk detail)') +
+            '">' +
+            escapeHtml(ch) +
+            '</button>'
+          );
+        }
+        return escapeHtml(ch);
+      })
+      .join('');
+  }
+
+  function stripPunctuation(str) {
+    return String(str || '').replace(/[，。？！、：；,.?!:\s]/g, '');
+  }
+
+  function getActiveScenario() {
+    return CONVERSATIONS.find(function (s) {
+      return s.id === state.conv.activeScenarioId;
+    }) || null;
+  }
+
+  function clearConvPendingAdvance() {
+    if (state.conv.advanceTimerId) {
+      clearTimeout(state.conv.advanceTimerId);
+      state.conv.advanceTimerId = null;
+    }
+  }
+
+  function renderConvPicker() {
+    clearConvPendingAdvance();
+    state.conv.activeScenarioId = null;
+    $('convScenarioPicker').classList.remove('is-hidden');
+    $('convChatRoom').classList.add('is-hidden');
+
+    const completedIds = Store.getCompletedDialogs();
+    $('convCompletedSummary').textContent =
+      completedIds.length + ' / ' + CONVERSATIONS.length + ' skenario selesai';
+
+    $('convScenarioGrid').innerHTML = CONVERSATIONS.map(function (sc) {
+      const done = completedIds.indexOf(sc.id) !== -1;
+      return (
+        '<button type="button" class="scenario-card" data-scenario-id="' +
+        escapeHtml(sc.id) +
+        '">' +
+        '<div class="scenario-card-top">' +
+        '<div class="scenario-partner">' +
+        '<span class="partner-seal" aria-hidden="true">' +
+        escapeHtml(sc.partnerSeal) +
+        '</span>' +
+        '<div>' +
+        '<h3 class="scenario-title">' +
+        escapeHtml(sc.title) +
+        '</h3>' +
+        '<span class="scenario-hanzi-sub">' +
+        escapeHtml(sc.titleHanzi + ' · ' + sc.partnerName) +
+        '</span>' +
+        '</div>' +
+        '</div>' +
+        '<div class="scenario-badges">' +
+        '<span class="tag-chip">' +
+        escapeHtml(sc.level) +
+        '</span>' +
+        (done ? '<span class="completed-badge">Selesai ✓</span>' : '') +
+        '</div>' +
+        '</div>' +
+        '<p class="scenario-desc">' +
+        escapeHtml(sc.setting) +
+        '</p>' +
+        '<div class="scenario-meta">' +
+        '<span>Lawan bicara: ' +
+        escapeHtml(sc.partnerRole) +
+        '</span>' +
+        '<span>' +
+        sc.turns.length +
+        ' giliran dialog</span>' +
+        '</div>' +
+        '</button>'
+      );
+    }).join('');
+  }
+
+  function prepareConvTurnState(turn) {
+    const c = state.conv;
+    c.currentOptions = shuffle(turn.options);
+    const tokens = (turn.builderTokens || []).concat(turn.builderDistractors || []);
+    c.builderBank = shuffle(tokens).map(function (tok) {
+      return { text: tok, used: false };
+    });
+    c.builderSelected = [];
+  }
+
+  function setConvFeedback(message, kind) {
+    const el = $('convFeedbackBanner');
+    if (!message) {
+      el.classList.add('is-hidden');
+      el.textContent = '';
+      return;
+    }
+    el.className = 'conv-feedback ' + (kind || 'is-info');
+    el.textContent = message;
+  }
+
+  function startConversation(scenarioId, opts) {
+    const sc = CONVERSATIONS.find(function (s) {
+      return s.id === scenarioId;
+    });
+    if (!sc) return;
+
+    clearConvPendingAdvance();
+    const c = state.conv;
+    c.activeScenarioId = sc.id;
+    c.turnIndex = 0;
+    c.finished = false;
+    c.mistakes = 0;
+    c.recognizing = false;
+
+    if (opts && typeof opts.showPinyin === 'boolean') {
+      c.showPinyin = opts.showPinyin;
+      $('convPinyinToggle').checked = c.showPinyin;
+    }
+
+    const firstTurn = sc.turns[0];
+    c.messages = [
+      {
+        sender: 'npc',
+        hanzi: firstTurn.npc.hanzi,
+        pinyin: firstTurn.npc.pinyin,
+        meaning: firstTurn.npc.meaning
+      }
+    ];
+    prepareConvTurnState(firstTurn);
+
+    $('convScenarioPicker').classList.add('is-hidden');
+    $('convChatRoom').classList.remove('is-hidden');
+    setConvFeedback('', '');
+
+    renderConvRoom();
+
+    if (c.autoSpeak && !AudioFX.isMuted()) {
+      speakChar(firstTurn.npc.hanzi, false);
+    }
+  }
+
+  function renderConvRoom() {
+    const sc = getActiveScenario();
+    if (!sc) {
+      renderConvPicker();
+      return;
+    }
+
+    const c = state.conv;
+    $('convActiveTitle').textContent = sc.title + ' (' + sc.titleHanzi + ')';
+    $('convSettingBanner').textContent = sc.setting;
+
+    const totalTurns = sc.turns.length;
+    const shownTurn = c.finished ? totalTurns : Math.min(totalTurns, c.turnIndex + 1);
+    $('convTurnProgress').textContent = 'Giliran ' + shownTurn + ' / ' + totalTurns;
+    $('convTurnFill').style.width = Math.round((shownTurn / totalTurns) * 100) + '%';
+
+    document.querySelectorAll('#convReplyModeToggle .seg-btn').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.dataset.replyMode === c.replyMode);
+    });
+
+    const thread = $('convMessages');
+    thread.innerHTML = c.messages
+      .map(function (msg, idx) {
+        const isNpc = msg.sender === 'npc';
+        const rowClass = isNpc ? 'chat-row is-npc' : 'chat-row is-user';
+        const avatarHtml = isNpc
+          ? '<span class="partner-seal partner-seal-sm" aria-hidden="true">' +
+            escapeHtml(sc.partnerSeal) +
+            '</span>'
+          : '';
+        const speaker = isNpc ? sc.partnerName : 'Kamu';
+
+        const pinyinHtml = c.showPinyin
+          ? '<div class="chat-pinyin-line">' + escapeHtml(msg.pinyin) + '</div>'
+          : '';
+        const meaningHtml = c.showMeaning
+          ? '<div class="chat-meaning-line">' + escapeHtml(msg.meaning) + '</div>'
+          : '';
+        const micHtml =
+          !isNpc && SpeechRec
+            ? '<button type="button" class="mini-audio-btn conv-mic-btn" data-msg-index="' +
+              idx +
+              '">🎙️ Ucapkan</button>'
+            : '';
+
+        return (
+          '<div class="' +
+          rowClass +
+          '">' +
+          avatarHtml +
+          '<div class="chat-bubble">' +
+          '<span class="chat-speaker-label">' +
+          escapeHtml(speaker) +
+          '</span>' +
+          '<div class="chat-hanzi-line">' +
+          renderInteractiveHanzi(msg.hanzi) +
+          '</div>' +
+          pinyinHtml +
+          meaningHtml +
+          '<div class="chat-bubble-actions">' +
+          '<button type="button" class="mini-audio-btn conv-speak-btn" data-msg-index="' +
+          idx +
+          '" data-rate="0.85">🔊 Dengar</button>' +
+          '<button type="button" class="mini-audio-btn conv-speak-btn" data-msg-index="' +
+          idx +
+          '" data-rate="0.65" title="Putar pelan untuk dengar nada">🐢 Pelan</button>' +
+          micHtml +
+          '</div>' +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    thread.scrollTop = thread.scrollHeight;
+
+    if (c.finished) {
+      $('convComposer').classList.add('is-hidden');
+      $('convCompleteCard').classList.remove('is-hidden');
+      return;
+    }
+
+    $('convComposer').classList.remove('is-hidden');
+    $('convCompleteCard').classList.add('is-hidden');
+
+    const turn = sc.turns[c.turnIndex];
+    $('convGoalText').textContent = turn.goal;
+
+    if (c.replyMode === 'choice') {
+      $('convOptionsContainer').classList.remove('is-hidden');
+      $('convBuilderContainer').classList.add('is-hidden');
+      renderConvOptions();
+    } else {
+      $('convOptionsContainer').classList.add('is-hidden');
+      $('convBuilderContainer').classList.remove('is-hidden');
+      renderConvBuilder();
+    }
+  }
+
+  function renderConvOptions() {
+    const c = state.conv;
+    $('convOptionsContainer').innerHTML = c.currentOptions
+      .map(function (opt, idx) {
+        const subParts = [];
+        if (c.showPinyin) subParts.push(opt.pinyin);
+        if (c.showMeaning) subParts.push(opt.meaning);
+        const subHtml = subParts.length
+          ? '<span class="conv-option-sub">' + escapeHtml(subParts.join(' · ')) + '</span>'
+          : '';
+
+        return (
+          '<button type="button" class="conv-option-btn" data-conv-opt="' +
+          idx +
+          '">' +
+          '<span class="option-key">' +
+          (idx + 1) +
+          '</span>' +
+          '<div class="conv-option-body">' +
+          '<span class="conv-option-hanzi">' +
+          escapeHtml(opt.hanzi) +
+          '</span>' +
+          subHtml +
+          '</div>' +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  function renderConvBuilder() {
+    const c = state.conv;
+    const slotsEl = $('convBuilderSlots');
+
+    if (c.builderSelected.length === 0) {
+      slotsEl.innerHTML =
+        '<span class="builder-placeholder">Klik keping kata di bawah sesuai urutan kalimat Mandarin...</span>';
+    } else {
+      slotsEl.innerHTML = c.builderSelected
+        .map(function (bankIdx, slotPos) {
+          return (
+            '<button type="button" class="builder-chip is-selected" data-builder-slot="' +
+            slotPos +
+            '">' +
+            escapeHtml(c.builderBank[bankIdx].text) +
+            '</button>'
+          );
+        })
+        .join('');
+    }
+
+    $('convBuilderBank').innerHTML = c.builderBank
+      .map(function (tok, bankIdx) {
+        return (
+          '<button type="button" class="builder-chip' +
+          (tok.used ? ' is-used' : '') +
+          '" data-builder-bank="' +
+          bankIdx +
+          '"' +
+          (tok.used ? ' disabled' : '') +
+          '>' +
+          escapeHtml(tok.text) +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  function acceptConvReply(replyOption) {
+    const sc = getActiveScenario();
+    const c = state.conv;
+    if (!sc || c.finished) return;
+
+    setConvFeedback('', '');
+    c.messages.push({
+      sender: 'user',
+      hanzi: replyOption.hanzi,
+      pinyin: replyOption.pinyin,
+      meaning: replyOption.meaning
+    });
+
+    AudioFX.playSfx('correct');
+    if (c.autoSpeak && !AudioFX.isMuted()) {
+      speakChar(replyOption.hanzi, false);
+    }
+
+    if (c.turnIndex < sc.turns.length - 1) {
+      c.turnIndex += 1;
+      const nextTurn = sc.turns[c.turnIndex];
+      prepareConvTurnState(nextTurn);
+      renderConvRoom();
+
+      c.advanceTimerId = setTimeout(function () {
+        c.advanceTimerId = null;
+        if (state.conv.activeScenarioId !== sc.id) return;
+        c.messages.push({
+          sender: 'npc',
+          hanzi: nextTurn.npc.hanzi,
+          pinyin: nextTurn.npc.pinyin,
+          meaning: nextTurn.npc.meaning
+        });
+        renderConvRoom();
+        if (c.autoSpeak && !AudioFX.isMuted()) {
+          speakChar(nextTurn.npc.hanzi, false);
+        }
+      }, 480);
+    } else {
+      c.finished = true;
+      renderConvRoom();
+
+      c.advanceTimerId = setTimeout(function () {
+        c.advanceTimerId = null;
+        if (state.conv.activeScenarioId !== sc.id) return;
+        c.messages.push({
+          sender: 'npc',
+          hanzi: sc.closing.hanzi,
+          pinyin: sc.closing.pinyin,
+          meaning: sc.closing.meaning
+        });
+        finishConversation(sc);
+      }, 480);
+    }
+  }
+
+  function handleConvOptionSelect(optIdx) {
+    const c = state.conv;
+    if (c.finished || c.advanceTimerId) return;
+    const opt = c.currentOptions[optIdx];
+    if (!opt) return;
+
+    if (opt.correct) {
+      acceptConvReply(opt);
+    } else {
+      c.mistakes += 1;
+      AudioFX.playSfx('wrong');
+      setConvFeedback(opt.feedback, 'is-error');
+      const btn = $('convOptionsContainer').querySelector('[data-conv-opt="' + optIdx + '"]');
+      if (btn) {
+        btn.classList.add('is-wrong');
+        btn.disabled = true;
+      }
+    }
+  }
+
+  function handleBuilderBankClick(bankIdx) {
+    const c = state.conv;
+    if (c.finished || c.advanceTimerId) return;
+    const item = c.builderBank[bankIdx];
+    if (!item || item.used) return;
+    item.used = true;
+    c.builderSelected.push(bankIdx);
+    setConvFeedback('', '');
+    renderConvBuilder();
+  }
+
+  function handleBuilderSlotClick(slotPos) {
+    const c = state.conv;
+    if (c.finished || c.advanceTimerId) return;
+    const bankIdx = c.builderSelected[slotPos];
+    if (typeof bankIdx !== 'number') return;
+    if (c.builderBank[bankIdx]) {
+      c.builderBank[bankIdx].used = false;
+    }
+    c.builderSelected.splice(slotPos, 1);
+    setConvFeedback('', '');
+    renderConvBuilder();
+  }
+
+  function clearConvBuilder() {
+    const c = state.conv;
+    c.builderSelected = [];
+    c.builderBank.forEach(function (tok) {
+      tok.used = false;
+    });
+    setConvFeedback('', '');
+    renderConvBuilder();
+  }
+
+  function giveConvBuilderHint() {
+    const sc = getActiveScenario();
+    const c = state.conv;
+    if (!sc || c.finished) return;
+    const turn = sc.turns[c.turnIndex];
+    const expected = turn.builderTokens || [];
+
+    // Keep prefix that matches expected tokens, clear mismatch onward
+    let validPrefix = 0;
+    while (
+      validPrefix < c.builderSelected.length &&
+      validPrefix < expected.length &&
+      c.builderBank[c.builderSelected[validPrefix]].text === expected[validPrefix]
+    ) {
+      validPrefix += 1;
+    }
+
+    while (c.builderSelected.length > validPrefix) {
+      const removedIdx = c.builderSelected.pop();
+      if (c.builderBank[removedIdx]) c.builderBank[removedIdx].used = false;
+    }
+
+    if (validPrefix < expected.length) {
+      const nextWord = expected[validPrefix];
+      const nextIdx = c.builderBank.findIndex(function (tok) {
+        return !tok.used && tok.text === nextWord;
+      });
+      if (nextIdx !== -1) {
+        c.builderBank[nextIdx].used = true;
+        c.builderSelected.push(nextIdx);
+      }
+      setConvFeedback('Petunjuk: kata berikutnya adalah "' + nextWord + '".', 'is-info');
+    }
+
+    renderConvBuilder();
+  }
+
+  function checkConvBuilder() {
+    const sc = getActiveScenario();
+    const c = state.conv;
+    if (!sc || c.finished || c.advanceTimerId) return;
+
+    const turn = sc.turns[c.turnIndex];
+    const correctOpt = turn.options.find(function (o) {
+      return o.correct;
+    });
+    if (!correctOpt) return;
+
+    const built = c.builderSelected
+      .map(function (idx) {
+        return c.builderBank[idx].text;
+      })
+      .join('');
+    const target = stripPunctuation(correctOpt.hanzi);
+
+    if (built === target) {
+      acceptConvReply(correctOpt);
+    } else {
+      c.mistakes += 1;
+      AudioFX.playSfx('wrong');
+      const expected = turn.builderTokens || [];
+      let matchedPrefix = 0;
+      while (
+        matchedPrefix < c.builderSelected.length &&
+        matchedPrefix < expected.length &&
+        c.builderBank[c.builderSelected[matchedPrefix]].text === expected[matchedPrefix]
+      ) {
+        matchedPrefix += 1;
+      }
+      if (c.builderSelected.length === 0) {
+        setConvFeedback('Susun kata-katanya dulu sebelum mengirim balasan.', 'is-info');
+      } else {
+        setConvFeedback(
+          'Urutannya belum tepat (' +
+            matchedPrefix +
+            ' bagian awal sudah benar). Coba susun ulang atau klik "Petunjuk kata".',
+          'is-error'
+        );
+      }
+    }
+  }
+
+  function startSpeechShadowing(targetHanzi, btnEl) {
+    if (!SpeechRec || state.conv.recognizing) return;
+    state.conv.recognizing = true;
+    btnEl.classList.add('is-listening');
+    btnEl.textContent = '🎙️ Mendengar...';
+
+    const rec = new SpeechRec();
+    rec.lang = 'zh-CN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    function resetBtn() {
+      state.conv.recognizing = false;
+      btnEl.classList.remove('is-listening');
+      btnEl.textContent = '🎙️ Ucapkan';
+    }
+
+    rec.onresult = function (event) {
+      const transcript =
+        event.results && event.results[0] && event.results[0][0]
+          ? event.results[0][0].transcript
+          : '';
+      const cleanSaid = stripPunctuation(transcript);
+      const cleanTarget = stripPunctuation(targetHanzi);
+
+      const targetChars = Array.from(cleanTarget);
+      const saidChars = Array.from(cleanSaid);
+      let hits = 0;
+      targetChars.forEach(function (ch) {
+        if (saidChars.indexOf(ch) !== -1) hits += 1;
+      });
+      const pct = targetChars.length > 0 ? Math.round((hits / targetChars.length) * 100) : 0;
+
+      if (pct >= 70) {
+        AudioFX.playSfx('correct');
+        showToast('Terdeteksi "' + cleanSaid + '" — Cocok ' + pct + '%!');
+      } else {
+        showToast('Terdeteksi "' + (cleanSaid || '...') + '" (' + pct + '%). Coba ucapkan lebih jelas.');
+      }
+      resetBtn();
+    };
+
+    rec.onerror = function () {
+      showToast('Mikrofon tidak tersedia atau izin ditolak.');
+      resetBtn();
+    };
+
+    rec.onend = function () {
+      if (state.conv.recognizing) resetBtn();
+    };
+
+    try {
+      rec.start();
+    } catch (e) {
+      resetBtn();
+    }
+  }
+
+  function finishConversation(sc) {
+    const res = Store.markDialogCompleted(sc.id, 25);
+    AudioFX.playSfx('win');
+    updateHeaderMetrics();
+    renderConvRoom();
+
+    if (state.conv.autoSpeak && !AudioFX.isMuted()) {
+      speakChar(sc.closing.hanzi, false);
+    }
+
+    $('convCompleteXp').textContent = '+' + res.gainedXp + ' XP';
+    $('convCompleteLead').textContent =
+      (res.firstTime ? 'Skenario pertama kali tuntas! ' : 'Latihan ulang selesai! ') +
+      'Klik aksara di bawah jika ingin meninjau ulang radikal & sejarahnya.';
+
+    const charMap = getCharLookupMap();
+    const seenIds = new Set();
+    const vocabItems = [];
+    state.conv.messages.forEach(function (msg) {
+      Array.from(msg.hanzi).forEach(function (ch) {
+        const item = charMap.get(ch);
+        if (item && !seenIds.has(item.id)) {
+          seenIds.add(item.id);
+          vocabItems.push(item);
+        }
+      });
+    });
+
+    $('convVocabChips').innerHTML = vocabItems
+      .map(function (item) {
+        return (
+          '<button type="button" class="vocab-chip-btn" data-detail-id="' +
+          escapeHtml(item.id) +
+          '">' +
+          '<span class="vocab-chip-hanzi">' +
+          escapeHtml(item.hanzi) +
+          '</span>' +
+          '<span class="tone-' +
+          item.tone +
+          '">' +
+          escapeHtml(item.pinyin) +
+          '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  // ==================== MODE 6: ASAL-USUL & FILOSOFI ====================
   function renderSejarahView() {
     const all = Store.getAllCharacters();
     const formationKeys = ['pictograph', 'ideograph', 'compound', 'phonosemantic', 'loan'];
@@ -1744,7 +2401,90 @@
       if (state.mode === 'kartu') resizeTraceCanvas();
     });
 
-    // Mode 5: Asal-Usul
+    // Mode 5: Percakapan
+    $('convScenarioGrid').addEventListener('click', function (e) {
+      const card = e.target.closest('.scenario-card');
+      if (!card) return;
+      startConversation(card.dataset.scenarioId);
+    });
+    $('convBackBtn').addEventListener('click', renderConvPicker);
+    $('convPickAnotherBtn').addEventListener('click', renderConvPicker);
+    $('convRestartBtn').addEventListener('click', function () {
+      if (state.conv.activeScenarioId) {
+        startConversation(state.conv.activeScenarioId);
+      }
+    });
+    $('convReplayBtn').addEventListener('click', function () {
+      if (state.conv.activeScenarioId) {
+        startConversation(state.conv.activeScenarioId);
+      }
+    });
+    $('convReplayNoPinyinBtn').addEventListener('click', function () {
+      if (state.conv.activeScenarioId) {
+        startConversation(state.conv.activeScenarioId, { showPinyin: false });
+      }
+    });
+    $('convReplyModeToggle').addEventListener('click', function (e) {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      state.conv.replyMode = btn.dataset.replyMode;
+      setConvFeedback('', '');
+      renderConvRoom();
+    });
+    $('convPinyinToggle').addEventListener('change', function (e) {
+      state.conv.showPinyin = e.target.checked;
+      renderConvRoom();
+    });
+    $('convMeaningToggle').addEventListener('change', function (e) {
+      state.conv.showMeaning = e.target.checked;
+      renderConvRoom();
+    });
+    $('convAutoSpeakToggle').addEventListener('change', function (e) {
+      state.conv.autoSpeak = e.target.checked;
+    });
+    $('convMessages').addEventListener('click', function (e) {
+      const charBtn = e.target.closest('.inline-hanzi-btn');
+      if (charBtn) {
+        openDetailModal(charBtn.dataset.charId);
+        return;
+      }
+      const speakBtn = e.target.closest('.conv-speak-btn');
+      if (speakBtn) {
+        const msg = state.conv.messages[Number(speakBtn.dataset.msgIndex)];
+        if (msg) AudioFX.speak(msg.hanzi, Number(speakBtn.dataset.rate) || 0.85, true);
+        return;
+      }
+      const micBtn = e.target.closest('.conv-mic-btn');
+      if (micBtn) {
+        const msg = state.conv.messages[Number(micBtn.dataset.msgIndex)];
+        if (msg) startSpeechShadowing(msg.hanzi, micBtn);
+      }
+    });
+    $('convOptionsContainer').addEventListener('click', function (e) {
+      const btn = e.target.closest('.conv-option-btn');
+      if (!btn || btn.disabled) return;
+      handleConvOptionSelect(Number(btn.dataset.convOpt));
+    });
+    $('convBuilderBank').addEventListener('click', function (e) {
+      const chip = e.target.closest('.builder-chip');
+      if (!chip || chip.disabled) return;
+      handleBuilderBankClick(Number(chip.dataset.builderBank));
+    });
+    $('convBuilderSlots').addEventListener('click', function (e) {
+      const chip = e.target.closest('.builder-chip');
+      if (!chip) return;
+      handleBuilderSlotClick(Number(chip.dataset.builderSlot));
+    });
+    $('convBuilderClearBtn').addEventListener('click', clearConvBuilder);
+    $('convBuilderHintBtn').addEventListener('click', giveConvBuilderHint);
+    $('convBuilderCheckBtn').addEventListener('click', checkConvBuilder);
+    $('convVocabChips').addEventListener('click', function (e) {
+      const chip = e.target.closest('.vocab-chip-btn');
+      if (!chip) return;
+      openDetailModal(chip.dataset.detailId);
+    });
+
+    // Mode 6: Asal-Usul
     $('sejarahFormationCards').addEventListener('click', function (e) {
       const card = e.target.closest('.formation-card');
       if (!card) return;
@@ -1913,6 +2653,24 @@
           e.preventDefault();
           const item = state.kartu.deck[state.kartu.index];
           if (item) speakChar(item.hanzi, true);
+        }
+      } else if (
+        state.mode === 'percakapan' &&
+        state.conv.activeScenarioId &&
+        !state.conv.finished
+      ) {
+        if (['1', '2', '3'].includes(e.key) && state.conv.replyMode === 'choice') {
+          e.preventDefault();
+          handleConvOptionSelect(Number(e.key) - 1);
+        } else if (e.key === 'a' || e.key === 'A') {
+          e.preventDefault();
+          const lastNpc = state.conv.messages
+            .slice()
+            .reverse()
+            .find(function (m) {
+              return m.sender === 'npc';
+            });
+          if (lastNpc) speakChar(lastNpc.hanzi, true);
         }
       }
     });

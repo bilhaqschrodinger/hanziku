@@ -25,6 +25,7 @@
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="cocokkan">Cocokkan</button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="rakit">Rakit</button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="kartu">Kartu &amp; Tulis</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="percakapan">Percakapan</button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="sejarah">Asal-Usul</button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="kamus">Kamus</button>
       </nav>
@@ -315,7 +316,99 @@
       </div>
     </section>
 
-    <!-- ==================== MODE 5: ASAL-USUL & FILOSOFI ==================== -->
+    <!-- ==================== MODE 5: PERCAKAPAN HARIAN ==================== -->
+    <section id="view-percakapan" class="view-panel" aria-label="Mode Latihan Percakapan Mandarin">
+      <div id="convScenarioPicker">
+        <div class="conv-header-card">
+          <div class="dash-top">
+            <div>
+              <h2>Latihan Percakapan Harian</h2>
+              <p class="dash-sub">Latih Hanzi yang sudah kamu hafal lewat dialog nyata. Klik huruf Hanzi mana saja di dalam balon chat untuk langsung melihat arti, radikal, dan sejarahnya.</p>
+            </div>
+            <div class="metric-pill metric-mastery">
+              <span id="convCompletedSummary">0 / 6 skenario selesai</span>
+            </div>
+          </div>
+        </div>
+        <div id="convScenarioGrid" class="conv-scenario-grid"></div>
+      </div>
+
+      <div id="convChatRoom" class="is-hidden">
+        <div class="subbar">
+          <div class="subbar-left">
+            <button type="button" class="btn-ghost" id="convBackBtn">Daftar skenario</button>
+            <strong class="conv-active-title" id="convActiveTitle">Sapaan Pagi &amp; Kabar</strong>
+          </div>
+          <div class="subbar-right">
+            <div class="segmented" id="convReplyModeToggle" role="group" aria-label="Mode menjawab percakapan">
+              <button type="button" class="seg-btn is-active" data-reply-mode="choice">Pilih Balasan</button>
+              <button type="button" class="seg-btn" data-reply-mode="builder">Susun Kalimat</button>
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="convPinyinToggle" checked>
+              <span>Pinyin</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="convMeaningToggle" checked>
+              <span>Arti</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="convAutoSpeakToggle" checked>
+              <span>Suara otomatis</span>
+            </label>
+            <button type="button" class="btn-secondary" id="convRestartBtn">Ulangi</button>
+          </div>
+        </div>
+
+        <div class="round-progress-row">
+          <span class="round-progress-label" id="convTurnProgress">Giliran 1 / 4</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="convTurnFill" style="width: 25%;"></div>
+          </div>
+        </div>
+
+        <div class="conv-room-card">
+          <div class="conv-setting-banner" id="convSettingBanner"></div>
+
+          <div class="conv-chat-thread" id="convMessages" aria-live="polite"></div>
+
+          <div class="conv-composer" id="convComposer">
+            <div class="conv-goal-row">
+              <span class="conv-goal-label">Tugasmu</span>
+              <span id="convGoalText"></span>
+            </div>
+
+            <div id="convFeedbackBanner" class="conv-feedback is-hidden" aria-live="polite"></div>
+
+            <div id="convOptionsContainer" class="conv-options-list" role="group" aria-label="Pilihan balasan percakapan"></div>
+
+            <div id="convBuilderContainer" class="conv-builder is-hidden">
+              <div class="builder-slots" id="convBuilderSlots" aria-label="Kalimat yang disusun"></div>
+              <div class="builder-bank" id="convBuilderBank" aria-label="Keping kata tersedia"></div>
+              <div class="builder-actions">
+                <button type="button" class="btn-ghost" id="convBuilderHintBtn">Petunjuk kata</button>
+                <button type="button" class="btn-ghost" id="convBuilderClearBtn">Ulang susun</button>
+                <button type="button" class="btn-primary" id="convBuilderCheckBtn">Kirim balasan</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="convCompleteCard" class="conv-complete-card is-hidden">
+            <span class="mastery-tag" data-level="3" id="convCompleteXp">+25 XP</span>
+            <h3>Percakapan selesai!</h3>
+            <p class="summary-lead" id="convCompleteLead">Kamu baru saja menyelesaikan dialog harian. Klik aksara di bawah untuk meninjau kosakata yang muncul.</p>
+            <div class="conv-vocab-chips" id="convVocabChips"></div>
+            <div class="summary-actions">
+              <button type="button" class="btn-primary" id="convReplayNoPinyinBtn">Ulangi tanpa Pinyin</button>
+              <button type="button" class="btn-secondary" id="convReplayBtn">Ulangi dialog</button>
+              <button type="button" class="btn-ghost" id="convPickAnotherBtn">Pilih skenario lain</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 6: ASAL-USUL & FILOSOFI ==================== -->
     <section id="view-sejarah" class="view-panel" aria-label="Sejarah dan Filosofi Hanzi">
       <div class="sejarah-intro">
         <div class="sejarah-intro-head">
@@ -545,6 +638,7 @@
 
   <script src="data/hanzi.js"></script>
   <script src="data/origins.js"></script>
+  <script src="data/conversations.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/app.js"></script>

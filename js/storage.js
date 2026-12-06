@@ -28,6 +28,7 @@
   function defaultProgress() {
     return {
       cards: {},
+      completedDialogs: [],
       stats: {
         xp: 0,
         dailyStreak: 0,
@@ -47,6 +48,7 @@
       const base = defaultProgress();
       return {
         cards: parsed && typeof parsed.cards === 'object' && parsed.cards !== null ? parsed.cards : {},
+        completedDialogs: parsed && Array.isArray(parsed.completedDialogs) ? parsed.completedDialogs.slice() : [],
         stats: Object.assign(base.stats, parsed && parsed.stats ? parsed.stats : {})
       };
     } catch (e) {
@@ -377,6 +379,29 @@
     saveProgress(state);
   }
 
+  function getCompletedDialogs() {
+    return Array.isArray(state.completedDialogs) ? state.completedDialogs.slice() : [];
+  }
+
+  function isDialogCompleted(dialogId) {
+    return getCompletedDialogs().indexOf(dialogId) !== -1;
+  }
+
+  function markDialogCompleted(dialogId, xpBonus) {
+    if (!Array.isArray(state.completedDialogs)) {
+      state.completedDialogs = [];
+    }
+    const firstTime = state.completedDialogs.indexOf(dialogId) === -1;
+    if (firstTime) {
+      state.completedDialogs.push(dialogId);
+    }
+    touchDailyStreak(state.stats);
+    const gainedXp = firstTime ? (typeof xpBonus === 'number' ? xpBonus : 25) : 10;
+    state.stats.xp += gainedXp;
+    saveProgress(state);
+    return { firstTime: firstTime, gainedXp: gainedXp };
+  }
+
   window.HanziStore = {
     MASTERY_LABELS: MASTERY_LABELS,
     getAllCharacters: getAllCharacters,
@@ -392,6 +417,9 @@
     deleteCustomHanzi: deleteCustomHanzi,
     getStats: getStats,
     getMasteryCounts: getMasteryCounts,
-    resetProgress: resetProgress
+    resetProgress: resetProgress,
+    getCompletedDialogs: getCompletedDialogs,
+    isDialogCompleted: isDialogCompleted,
+    markDialogCompleted: markDialogCompleted
   };
 })();
