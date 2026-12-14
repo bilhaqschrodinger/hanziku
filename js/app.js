@@ -7,6 +7,7 @@
   const ORIGINS = window.HANZI_ORIGINS || {};
   const FORMATIONS = window.HANZI_FORMATIONS || {};
   const CONVERSATIONS = window.HANZI_CONVERSATIONS || [];
+  const GRAMMAR = window.HANZI_GRAMMAR || [];
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
   const state = {
@@ -342,7 +343,109 @@
     renderTebakQuestion();
   }
 
+  const TONE_MARKS = {
+    a: ['a', 'ā', 'á', 'ǎ', 'à', 'a'],
+    o: ['o', 'ō', 'ó', 'ǒ', 'ò', 'o'],
+    e: ['e', 'ē', 'é', 'ě', 'è', 'e'],
+    i: ['i', 'ī', 'í', 'ǐ', 'ì', 'i'],
+    u: ['u', 'ū', 'ú', 'ǔ', 'ù', 'u'],
+    v: ['ü', 'ǖ', 'ǘ', 'ǚ', 'ǜ', 'ü']
+  };
+
+  function buildPinyinWithTone(plain, tone) {
+    const s = String(plain || '').trim().toLowerCase();
+    const t = Math.max(1, Math.min(5, Number(tone) || 5));
+    if (!s) return '';
+
+    let markIdx = -1;
+    const aIdx = s.indexOf('a');
+    const eIdx = s.indexOf('e');
+    const ouIdx = s.indexOf('ou');
+
+    if (aIdx !== -1) {
+      markIdx = aIdx;
+    } else if (eIdx !== -1) {
+      markIdx = eIdx;
+    } else if (ouIdx !== -1) {
+      markIdx = ouIdx;
+    } else {
+      for (let i = s.length - 1; i >= 0; i--) {
+        if (Object.prototype.hasOwnProperty.call(TONE_MARKS, s[i])) {
+          markIdx = i;
+          break;
+        }
+      }
+    }
+
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (i === markIdx && TONE_MARKS[ch]) {
+        out += TONE_MARKS[ch][t];
+      } else if (ch === 'v') {
+        out += 'ü';
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function buildToneOptions(target) {
+    const candidateTones = [1, 2, 3, 4].filter(function (n) {
+      return n !== target.tone;
+    });
+    const chosen = [
+      {
+        id: target.id,
+        hanzi: target.hanzi,
+        pinyin: target.pinyin,
+        tone: target.tone,
+        isCorrect: true
+      }
+    ];
+    const usedPinyin = new Set([target.pinyin.toLowerCase()]);
+
+    candidateTones.forEach(function (toneNum) {
+      if (chosen.length >= 4) return;
+      const variant = buildPinyinWithTone(target.pinyinPlain, toneNum);
+      if (variant && !usedPinyin.has(variant.toLowerCase())) {
+        usedPinyin.add(variant.toLowerCase());
+        chosen.push({
+          id: target.id + '_t' + toneNum,
+          hanzi: target.hanzi,
+          pinyin: variant,
+          tone: toneNum,
+          isCorrect: false
+        });
+      }
+    });
+
+    if (chosen.length < 4) {
+      const others = shuffle(Store.getAllCharacters());
+      for (let i = 0; i < others.length && chosen.length < 4; i++) {
+        const c = others[i];
+        if (!usedPinyin.has(c.pinyin.toLowerCase())) {
+          usedPinyin.add(c.pinyin.toLowerCase());
+          chosen.push({
+            id: c.id,
+            hanzi: c.hanzi,
+            pinyin: c.pinyin,
+            tone: c.tone,
+            isCorrect: false
+          });
+        }
+      }
+    }
+
+    return shuffle(chosen);
+  }
+
   function buildQuizOptions(target) {
+    if (state.tebak.subMode === 'hanzi-to-pinyin') {
+      return buildToneOptions(target);
+    }
+
     const all = Store.getAllCharacters();
     const sameCat = all.filter(function (c) {
       return c.id !== target.id && c.category === target.category;
@@ -392,6 +495,14 @@
         escapeHtml(item.hanzi) +
         '</span></div>' +
         '<button type="button" class="audio-pill-btn" id="tebakPromptSpeakBtn">🔊 Dengar pelafalan <kbd>A</kbd></button>';
+    } else if (t.subMode === 'hanzi-to-pinyin') {
+      promptBox.innerHTML =
+        '<div class="tianzi-ge tianzi-lg"><span class="hanzi-glyph">' +
+        escapeHtml(item.hanzi) +
+        '</span></div>' +
+        '<p class="prompt-meaning-sub">Arti: <strong>' +
+        escapeHtml(item.meaning) +
+        '</strong> · Pilih Pinyin &amp; nada yang tepat</p>';
     } else if (t.subMode === 'meaning-to-hanzi') {
       promptBox.innerHTML =
         '<div class="prompt-meaning-card">' +
@@ -425,10 +536,14 @@
     const grid = $('tebakOptionsGrid');
     grid.innerHTML = t.options
       .map(function (opt, idx) {
-        const contentHtml =
-          t.subMode === 'hanzi-to-meaning'
-            ? '<span class="option-text-meaning">' + escapeHtml(opt.meaning) + '</span>'
-            : '<span class="option-text-hanzi">' + escapeHtml(opt.hanzi) + '</span>';
+        let contentHtml;
+        if (t.subMode === 'hanzi-to-meaning') {
+          contentHtml = '<span class="option-text-meaning">' + escapeHtml(opt.meaning) + '</span>';
+        } else if (t.subMode === 'hanzi-to-pinyin') {
+          contentHtml = '<span class="option-text-pinyin">' + escapeHtml(opt.pinyin) + '</span>';
+        } else {
+          contentHtml = '<span class="option-text-hanzi">' + escapeHtml(opt.hanzi) + '</span>';
+        }
         return (
           '<button type="button" class="option-btn" data-opt-index="' +
           idx +
@@ -442,7 +557,7 @@
       })
       .join('');
 
-    if (t.autoSpeak && !AudioFX.isMuted()) {
+    if (t.autoSpeak && t.subMode !== 'hanzi-to-pinyin' && !AudioFX.isMuted()) {
       speakChar(item.hanzi, false);
     }
   }
@@ -457,14 +572,19 @@
     const box = $('tebakHintReveal');
     box.classList.remove('is-hidden');
 
-    let html =
-      '<div><strong>Radikal &amp; nada:</strong> ' +
-      escapeHtml(item.radicals) +
-      ' · <span class="pinyin-badge tone-' +
-      item.tone +
-      '">' +
-      escapeHtml(item.pinyin) +
-      '</span></div>';
+    let html;
+    if (t.subMode === 'hanzi-to-pinyin') {
+      html = '<div><strong>Radikal:</strong> ' + escapeHtml(item.radicals) + '</div>';
+    } else {
+      html =
+        '<div><strong>Radikal &amp; nada:</strong> ' +
+        escapeHtml(item.radicals) +
+        ' · <span class="pinyin-badge tone-' +
+        item.tone +
+        '">' +
+        escapeHtml(item.pinyin) +
+        '</span></div>';
+    }
 
     if (t.hintLevel >= 2) {
       html += '<div><strong>Cerita ingat:</strong> ' + escapeHtml(item.mnemonic) + '</div>';
@@ -484,7 +604,8 @@
     if (!item || !chosen) return;
 
     t.answered = true;
-    const isCorrect = chosen.id === item.id;
+    const isCorrect =
+      t.subMode === 'hanzi-to-pinyin' ? Boolean(chosen.isCorrect) : chosen.id === item.id;
     const usedHint = t.hintLevel > 0;
 
     if (isCorrect) {
@@ -508,7 +629,9 @@
     buttons.forEach(function (btn, idx) {
       btn.disabled = true;
       const opt = t.options[idx];
-      if (opt.id === item.id) {
+      const optRight =
+        t.subMode === 'hanzi-to-pinyin' ? Boolean(opt.isCorrect) : opt.id === item.id;
+      if (optRight) {
         btn.classList.add('is-correct');
       } else if (idx === optIndex && !isCorrect) {
         btn.classList.add('is-wrong');
@@ -1232,6 +1355,35 @@
     redrawTraceCanvas();
   }
 
+  function undoTraceStroke() {
+    if (traceStrokes.length === 0) return;
+    traceStrokes.pop();
+    redrawTraceCanvas();
+  }
+
+  function practiceCharInKartu(charId) {
+    closeDetailModal();
+    let pool = getFilteredPool();
+    let idx = pool.findIndex(function (c) {
+      return c.id === charId;
+    });
+    if (idx === -1) {
+      state.deckFilter = 'all';
+      renderDeckPills();
+      pool = Store.getAllCharacters();
+      idx = pool.findIndex(function (c) {
+        return c.id === charId;
+      });
+    }
+    if (idx === -1) return;
+
+    state.kartu.deck = pool.slice();
+    state.kartu.index = idx;
+    state.kartu.flipped = false;
+    clearTraceCanvas();
+    switchMode('kartu');
+  }
+
   function redrawTraceCanvas() {
     const canvas = $('traceCanvas');
     if (!canvas) return;
@@ -1423,6 +1575,46 @@
         ' giliran dialog</span>' +
         '</div>' +
         '</button>'
+      );
+    }).join('');
+
+    renderGrammarGrid();
+  }
+
+  function renderGrammarGrid() {
+    const grid = $('convGrammarGrid');
+    if (!grid) return;
+    grid.innerHTML = GRAMMAR.map(function (g) {
+      return (
+        '<article class="grammar-card">' +
+        '<div class="grammar-card-top">' +
+        '<span class="grammar-pattern-badge">' +
+        escapeHtml(g.pattern) +
+        '</span>' +
+        '<span class="tag-chip">' +
+        escapeHtml(g.level) +
+        '</span>' +
+        '</div>' +
+        '<h4 class="grammar-title">' +
+        escapeHtml(g.title) +
+        '</h4>' +
+        '<p class="grammar-desc">' +
+        escapeHtml(g.explanation) +
+        '</p>' +
+        '<div class="grammar-example-box">' +
+        '<div>' +
+        '<div class="grammar-example-hanzi">' +
+        renderInteractiveHanzi(g.example.hanzi) +
+        '</div>' +
+        '<div class="grammar-example-sub">' +
+        escapeHtml(g.example.pinyin + ' · ' + g.example.meaning) +
+        '</div>' +
+        '</div>' +
+        '<button type="button" class="mini-audio-btn grammar-speak-btn" data-hanzi="' +
+        escapeHtml(g.example.hanzi) +
+        '" aria-label="Dengar contoh kalimat">🔊</button>' +
+        '</div>' +
+        '</article>'
       );
     }).join('');
   }
@@ -2396,6 +2588,7 @@
       state.kartu.showGhost = e.target.checked;
       redrawTraceCanvas();
     });
+    $('traceUndoBtn').addEventListener('click', undoTraceStroke);
     $('traceClearBtn').addEventListener('click', clearTraceCanvas);
     window.addEventListener('resize', function () {
       if (state.mode === 'kartu') resizeTraceCanvas();
@@ -2483,6 +2676,25 @@
       if (!chip) return;
       openDetailModal(chip.dataset.detailId);
     });
+    $('convGrammarToggleBtn').addEventListener('click', function () {
+      const grid = $('convGrammarGrid');
+      const open = grid.classList.toggle('is-hidden') === false;
+      $('convGrammarToggleBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      $('convGrammarToggleBtn').textContent = open
+        ? 'Tutup pola kalimat'
+        : 'Buka pola kalimat (' + GRAMMAR.length + ')';
+    });
+    $('convGrammarGrid').addEventListener('click', function (e) {
+      const charBtn = e.target.closest('.inline-hanzi-btn');
+      if (charBtn) {
+        openDetailModal(charBtn.dataset.charId);
+        return;
+      }
+      const speakBtn = e.target.closest('.grammar-speak-btn');
+      if (speakBtn) {
+        speakChar(speakBtn.dataset.hanzi, true);
+      }
+    });
 
     // Mode 6: Asal-Usul
     $('sejarahFormationCards').addEventListener('click', function (e) {
@@ -2534,6 +2746,53 @@
       openDetailModal(card.dataset.detailId);
     });
     $('openAddHanziBtn').addEventListener('click', openAddHanziModal);
+    $('exportProgressBtn').addEventListener('click', function () {
+      const jsonStr = Store.exportBackup();
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const dateTag =
+        d.getFullYear() +
+        '-' +
+        String(d.getMonth() + 1).padStart(2, '0') +
+        '-' +
+        String(d.getDate()).padStart(2, '0');
+      a.href = url;
+      a.download = 'hanziku-backup-' + dateTag + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File backup progres berhasil diunduh.');
+    });
+    $('importProgressBtn').addEventListener('click', function () {
+      $('importFileInput').value = '';
+      $('importFileInput').click();
+    });
+    $('importFileInput').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const info = Store.importBackup(String(reader.result || ''));
+          updateHeaderMetrics();
+          renderDeckPills();
+          renderKamusView();
+          showToast(
+            'Backup dipulihkan: ' +
+              info.cardsCount +
+              ' kartu, ' +
+              info.dialogsCount +
+              ' dialog.'
+          );
+        } catch (err) {
+          showToast(err.message || 'Gagal membaca file backup.');
+        }
+      };
+      reader.readAsText(file);
+    });
     $('resetProgressBtn').addEventListener('click', function () {
       if (window.confirm('Yakin ingin menghapus seluruh progres hafalan dan skor XP?')) {
         Store.resetProgress();
@@ -2576,6 +2835,11 @@
         renderDeckPills();
         renderKamusView();
         showToast('Kartu pribadi dihapus.');
+      }
+    });
+    $('detailPracticeWriteBtn').addEventListener('click', function () {
+      if (state.kamus.activeDetailId) {
+        practiceCharInKartu(state.kamus.activeDetailId);
       }
     });
 
@@ -2632,6 +2896,7 @@
           e.preventDefault();
           triggerTebakHint();
         } else if (e.key === 'a' || e.key === 'A') {
+          if (state.tebak.subMode === 'hanzi-to-pinyin' && !state.tebak.answered) return;
           e.preventDefault();
           const item = state.tebak.batch[state.tebak.index];
           if (item) speakChar(item.hanzi, true);

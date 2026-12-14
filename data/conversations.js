@@ -906,6 +906,733 @@
         pinyin: 'Bú kèqi, màn zǒu! Zhù nǐ ānhǎo!',
         meaning: 'Sama-sama, hati-hati di jalan! Semoga selalu aman dan baik!'
       }
+    },
+
+    // ==================== 7. JADWAL, JAM & AKHIR PEKAN ====================
+    {
+      id: 'jadwal-kerja',
+      title: 'Jadwal, Jam & Akhir Pekan',
+      titleHanzi: '时间与休息',
+      level: 'HSK 1',
+      partnerName: 'Rekan Kerja',
+      partnerSeal: '班',
+      partnerRole: 'Teman sekantor',
+      setting: 'Kamu dan rekan kantormu mengecek tanggal hari ini, jam pulang kerja, serta rencana libur akhir pekan.',
+      turns: [
+        {
+          npc: {
+            hanzi: '请问，今天几号？星期几？',
+            pinyin: 'Qǐngwèn, jīntiān jǐ hào? Xīngqījǐ?',
+            meaning: 'Permisi tanya, hari ini tanggal berapa? Hari apa?'
+          },
+          goal: 'Jawab hari ini tanggal 10 bulan ini dan hari Jumat.',
+          options: [
+            {
+              hanzi: '今天十号，星期五。',
+              pinyin: 'Jīntiān shí hào, xīngqīwǔ.',
+              meaning: 'Hari ini tanggal 10, hari Jumat.',
+              correct: true,
+              feedback: 'Tepat! Pola tanggal memakai 号 (hào) dan hari dalam pekan memakai 星期 + angka.'
+            },
+            {
+              hanzi: '今天十点半。',
+              pinyin: 'Jīntiān shí diǎn bàn.',
+              meaning: 'Hari ini jam setengah sebelas.',
+              correct: false,
+              feedback: '十点半 adalah jam 10.30, bukan tanggal dan hari.'
+            },
+            {
+              hanzi: '星期天我不上班。',
+              pinyin: 'Xīngqītiān wǒ bú shàngbān.',
+              meaning: 'Hari Minggu saya tidak masuk kerja.',
+              correct: false,
+              feedback: 'Belum menjawab tanggal dan hari untuk hari ini.'
+            }
+          ],
+          builderTokens: ['今天', '十号', '星期', '五'],
+          builderDistractors: ['十点', '明天']
+        },
+        {
+          npc: {
+            hanzi: '太好了！明天星期六，你想去医院还是去书店？',
+            pinyin: 'Tài hǎo le! Míngtiān xīngqīliù, nǐ xiǎng qù yīyuàn háishi qù shūdiàn?',
+            meaning: 'Bagus sekali! Besok Sabtu, kamu ingin pergi ke rumah sakit atau ke toko buku?'
+          },
+          goal: 'Katakan besok libur kerja, kamu ingin pergi ke toko buku membeli buku baru.',
+          options: [
+            {
+              hanzi: '明天我休息，我想去书店买新书。',
+              pinyin: 'Míngtiān wǒ xiūxi, wǒ xiǎng qù shūdiàn mǎi xīnshū.',
+              meaning: 'Besok saya libur, saya ingin ke toko buku membeli buku baru.',
+              correct: true,
+              feedback: 'Bagus! 想 + kata kerja menyatakan keinginan atau rencana.'
+            },
+            {
+              hanzi: '我今天在医院吃午饭。',
+              pinyin: 'Wǒ jīntiān zài yīyuàn chī wǔfàn.',
+              meaning: 'Saya hari ini makan siang di rumah sakit.',
+              correct: false,
+              feedback: 'Rekanmu menanyakan rencanamu untuk besok (明天).'
+            },
+            {
+              hanzi: '书店没有电脑。',
+              pinyin: 'Shūdiàn méiyǒu diànnǎo.',
+              meaning: 'Toko buku tidak punya komputer.',
+              correct: false,
+              feedback: 'Belum menjawab tujuanmu pergi ke mana besok.'
+            }
+          ],
+          builderTokens: ['明天', '我休息', '我想去', '书店', '买新书'],
+          builderDistractors: ['医院', '上班']
+        },
+        {
+          npc: {
+            hanzi: '真不错！你今天晚上几点下班？',
+            pinyin: 'Zhēn búcuò! Nǐ jīntiān wǎnshang jǐ diǎn xiàbān?',
+            meaning: 'Mantap! Malam ini kamu pulang kerja jam berapa?'
+          },
+          goal: 'Jawab kamu pulang kerja jam setengah tujuh malam.',
+          options: [
+            {
+              hanzi: '我晚上六点半下班。',
+              pinyin: 'Wǒ wǎnshang liù diǎn bàn xiàbān.',
+              meaning: 'Saya pulang kerja jam setengah tujuh malam (06.30).',
+              correct: true,
+              feedback: 'Akurat! 六点半 artinya pukul 6 lewat 30 menit.'
+            },
+            {
+              hanzi: '我早上八点上课。',
+              pinyin: 'Wǒ zǎoshang bā diǎn shàngkè.',
+              meaning: 'Saya jam delapan pagi masuk kelas.',
+              correct: false,
+              feedback: 'Yang ditanyakan jam pulang kerja malam ini (晚上几点下班).'
+            },
+            {
+              hanzi: '我喜欢喝热茶。',
+              pinyin: 'Wǒ xǐhuan hē rèchá.',
+              meaning: 'Saya suka minum teh hangat.',
+              correct: false,
+              feedback: 'Tidak menjawab jam pulang kerja.'
+            }
+          ],
+          builderTokens: ['我', '晚上', '六点', '半', '下班'],
+          builderDistractors: ['早上', '上课']
+        },
+        {
+          npc: {
+            hanzi: '下班以后你会做晚饭吗？',
+            pinyin: 'Xiàbān yǐhòu nǐ huì zuò wǎnfàn ma?',
+            meaning: 'Setelah pulang kerja apakah kamu bisa memasak makan malam?'
+          },
+          goal: 'Jawab ya, kamu bisa memasak nasi dan masakan sayur.',
+          options: [
+            {
+              hanzi: '会，我会做米饭和菜。',
+              pinyin: 'Huì, wǒ huì zuò mǐfàn hé cài.',
+              meaning: 'Bisa, saya bisa memasak nasi dan lauk sayur.',
+              correct: true,
+              feedback: 'Tepat! 会 (huì) dipakai untuk keterampilan yang dipelajari seperti memasak.'
+            },
+            {
+              hanzi: '不会，我的手机很新。',
+              pinyin: 'Bú huì, wǒ de shǒujī hěn xīn.',
+              meaning: 'Tidak bisa, ponsel saya sangat baru.',
+              correct: false,
+              feedback: 'Tugasmu menjawab bisa memasak nasi dan sayur.'
+            },
+            {
+              hanzi: '小猫在桌子下面。',
+              pinyin: 'Xiǎomāo zài zhuōzi xiàmiàn.',
+              meaning: 'Kucing kecil di bawah meja.',
+              correct: false,
+              feedback: 'Tidak berkaitan dengan pertanyaan bisa memasak atau tidak.'
+            }
+          ],
+          builderTokens: ['会', '我会', '做', '米饭', '和菜'],
+          builderDistractors: ['不会', '电脑']
+        }
+      ],
+      closing: {
+        hanzi: '太厉害了！祝你周末开心！',
+        pinyin: 'Tài lìhai le! Zhù nǐ zhōumò kāixīn!',
+        meaning: 'Hebat sekali! Selamat menikmati akhir pekan!'
+      }
+    },
+
+    // ==================== 8. MENJEMPUT & NAIK KENDARAAN ====================
+    {
+      id: 'naik-taksi',
+      title: 'Menjemput & Naik Kendaraan',
+      titleHanzi: '坐车出行',
+      level: 'HSK 2',
+      partnerName: 'Teman Perjalanan',
+      partnerSeal: '车',
+      partnerRole: 'Rekan seperjalanan',
+      setting: 'Kamu baru tiba di kota lain, dijemput teman di stasiun, lalu memilih transportasi bersama.',
+      turns: [
+        {
+          npc: {
+            hanzi: '欢迎你来！你是今天早上到的吗？',
+            pinyin: 'Huānyíng nǐ lái! Nǐ shì jīntiān zǎoshang dào de ma?',
+            meaning: 'Selamat datang! Apakah kamu tibanya pagi hari ini?'
+          },
+          goal: 'Jawab kamu tiba tadi pagi, dan ucapkan terima kasih sudah datang menjemput.',
+          options: [
+            {
+              hanzi: '是的，我是早上到的，谢谢你来接我。',
+              pinyin: 'Shì de, wǒ shì zǎoshang dào de, xièxie nǐ lái jiē wǒ.',
+              meaning: 'Ya, saya tibanya pagi hari, terima kasih sudah datang menjemput saya.',
+              correct: true,
+              feedback: 'Sangat natural! Pola 是……的 menekankan waktu kejadian yang sudah berlangsung.'
+            },
+            {
+              hanzi: '我是坐学校来的。',
+              pinyin: 'Wǒ shì zuò xuéxiào lái de.',
+              meaning: 'Saya datang naik sekolah.',
+              correct: false,
+              feedback: '学校 (sekolah) bukan kendaraan, dan belum menjawab waktu tiba pagi ini.'
+            },
+            {
+              hanzi: '我不认识这个车站。',
+              pinyin: 'Wǒ bú rènshi zhège chēzhàn.',
+              meaning: 'Saya tidak kenal stasiun ini.',
+              correct: false,
+              feedback: 'Belum menjawab pertanyaan kapan kamu tiba.'
+            }
+          ],
+          builderTokens: ['是的', '我是', '早上到的', '谢谢你', '来接我'],
+          builderDistractors: ['晚上', '送']
+        },
+        {
+          npc: {
+            hanzi: '不客气！从车站到饭店远不远？',
+            pinyin: 'Bú kèqi! Cóng chēzhàn dào fàndiàn yuǎn bu yuǎn?',
+            meaning: 'Sama-sama! Dari stasiun ke restoran/hotel jauh atau tidak?'
+          },
+          goal: 'Jawab agak jauh, sarankan lebih baik naik taksi saja.',
+          options: [
+            {
+              hanzi: '有一点远，我们还是坐出租车吧。',
+              pinyin: 'Yǒu yìdiǎn yuǎn, wǒmen háishi zuò chūzūchē ba.',
+              meaning: 'Agak jauh, kita sebaiknya naik taksi saja.',
+              correct: true,
+              feedback: 'Mantap! Pola 还是……吧 memberi usulan pilihan yang lebih praktis.'
+            },
+            {
+              hanzi: '很近，但是我有两张电影票。',
+              pinyin: 'Hěn jìn, dànshì wǒ yǒu liǎng zhāng diànyǐngpiào.',
+              meaning: 'Sangat dekat, tapi saya punya dua tiket bioskop.',
+              correct: false,
+              feedback: 'Tidak menyarankan naik taksi dan membahas tiket bioskop.'
+            },
+            {
+              hanzi: '饭店有很多小猫。',
+              pinyin: 'Fàndiàn yǒu hěn duō xiǎomāo.',
+              meaning: 'Di restoran ada banyak kucing kecil.',
+              correct: false,
+              feedback: 'Tidak menjawab jarak maupun pilihan kendaraan.'
+            }
+          ],
+          builderTokens: ['有一点', '远', '我们还是', '坐', '出租车吧'],
+          builderDistractors: ['走路', '近']
+        },
+        {
+          npc: {
+            hanzi: '好！你的东西多吗？我来帮你拿。',
+            pinyin: 'Hǎo! Nǐ de dōngxi duō ma? Wǒ lái bāng nǐ ná.',
+            meaning: 'Baik! Barangmu banyak? Biar saya bantu bawakan.'
+          },
+          goal: 'Jawab tidak banyak, terima kasih atas bantuannya, biar kamu bawa sendiri saja.',
+          options: [
+            {
+              hanzi: '不多，谢谢你帮忙！我自己来吧。',
+              pinyin: 'Bù duō, xièxie nǐ bāngmáng! Wǒ zìjǐ lái ba.',
+              meaning: 'Tidak banyak, terima kasih bantuannya! Biar saya bawa sendiri saja.',
+              correct: true,
+              feedback: 'Sopan sekali! 帮忙 artinya membantu dan 自己 berarti diri sendiri.'
+            },
+            {
+              hanzi: '别给我买票！',
+              pinyin: 'Bié gěi wǒ mǎi piào!',
+              meaning: 'Jangan belikan saya tiket!',
+              correct: false,
+              feedback: 'Nada kalimat terlalu keras dan topik sedang membahas barang bawaan.'
+            },
+            {
+              hanzi: '我没听懂你的话。',
+              pinyin: 'Wǒ méi tīngdǒng nǐ de huà.',
+              meaning: 'Saya tidak mengerti perkataanmu.',
+              correct: false,
+              feedback: 'Tugasmu menjawab tawaran bantuan membawa barang.'
+            }
+          ],
+          builderTokens: ['不多', '谢谢你', '帮忙', '我', '自己来吧'],
+          builderDistractors: ['很多', '别']
+        },
+        {
+          npc: {
+            hanzi: '那我们上车吧！下午你想去哪里玩？',
+            pinyin: 'Nà wǒmen shàngchē ba! Xiàwǔ nǐ xiǎng qù nǎlǐ wán?',
+            meaning: 'Kalau begitu ayo naik mobil! Sore nanti kamu ingin jalan-jalan ke mana?'
+          },
+          goal: 'Katakan nanti sore kamu ingin temanmu mengantar dan memperkenalkan makanan enak.',
+          options: [
+            {
+              hanzi: '下午请你带我去吃好吃的菜！',
+              pinyin: 'Xiàwǔ qǐng nǐ dài wǒ qù chī hǎochī de cài!',
+              meaning: 'Sore nanti tolong ajak saya makan masakan yang enak!',
+              correct: true,
+              feedback: 'Akrab dan alami! Kalimat beruntun 请你带我去吃 sangat sering dipakai.'
+            },
+            {
+              hanzi: '我现在很累，别说话。',
+              pinyin: 'Wǒ xiànzài hěn lèi, bié shuōhuà.',
+              meaning: 'Saya sekarang sangat lelah, jangan bicara.',
+              correct: false,
+              feedback: 'Terlalu ketus kepada teman yang baru menjemputmu.'
+            },
+            {
+              hanzi: '我昨天回家了。',
+              pinyin: 'Wǒ zuótiān huí jiā le.',
+              meaning: 'Saya kemarin sudah pulang ke rumah.',
+              correct: false,
+              feedback: 'Bertentangan dengan situasi bahwa kamu baru saja tiba.'
+            }
+          ],
+          builderTokens: ['下午', '请你', '带我去', '吃', '好吃的菜'],
+          builderDistractors: ['喝水', '别']
+        }
+      ],
+      closing: {
+        hanzi: '没问题！让我给你介绍最好的饭店。',
+        pinyin: 'Méi wèntí! Ràng wǒ gěi nǐ jièshào zuì hǎo de fàndiàn.',
+        meaning: 'Tidak masalah! Biar saya perkenalkan restoran terbaik untukmu.'
+      }
+    },
+
+    // ==================== 9. PULANG KERJA & RENCANA SANTAI ====================
+    {
+      id: 'rencana-wisata',
+      title: 'Pulang Kerja & Rencana Santai',
+      titleHanzi: '下班之后',
+      level: 'HSK 2',
+      partnerName: 'Teman Serumah',
+      partnerSeal: '回',
+      partnerRole: 'Teman satu rumah',
+      setting: 'Kamu baru pulang kerja dengan wajah lelah, lalu mengobrol santai dengan teman serumah.',
+      turns: [
+        {
+          npc: {
+            hanzi: '你回来了！今天工作做完了吗？',
+            pinyin: 'Nǐ huílai le! Jīntiān gōngzuò zuòwán le ma?',
+            meaning: 'Kamu sudah pulang! Pekerjaan hari ini sudah selesai dikerjakan?'
+          },
+          goal: 'Jawab sudah selesai semua, tetapi hari ini sangat lelah.',
+          options: [
+            {
+              hanzi: '做完了，但是今天很累。',
+              pinyin: 'Zuòwán le, dànshì jīntiān hěn lèi.',
+              meaning: 'Sudah selesai dikerjakan, tetapi hari ini sangat lelah.',
+              correct: true,
+              feedback: 'Tepat! Komplemen hasil 做完 (zuòwán) menegaskan aksi sudah tuntas.'
+            },
+            {
+              hanzi: '我还没洗水果。',
+              pinyin: 'Wǒ hái méi xǐ shuǐguǒ.',
+              meaning: 'Saya belum mencuci buah.',
+              correct: false,
+              feedback: 'Belum menjawab apakah pekerjaan kantor hari ini sudah selesai (做完).'
+            },
+            {
+              hanzi: '我明天送你回学校。',
+              pinyin: 'Wǒ míngtiān sòng nǐ huí xuéxiào.',
+              meaning: 'Besok saya antar kamu kembali ke sekolah.',
+              correct: false,
+              feedback: 'Tidak menjawab pertanyaan tentang pekerjaan hari ini.'
+            }
+          ],
+          builderTokens: ['做完了', '但是', '今天', '很', '累'],
+          builderDistractors: ['没做', '快']
+        },
+        {
+          npc: {
+            hanzi: '那你先去洗手，然后休息一下吧！',
+            pinyin: 'Nà nǐ xiān qù xǐshǒu, ránhòu xiūxi yíxià ba!',
+            meaning: 'Kalau begitu cuci tangan dulu, lalu istirahatlah sebentar!'
+          },
+          goal: 'Setujui, bilang kamu mau cuci tangan dan minum secangkir air dulu.',
+          options: [
+            {
+              hanzi: '好的，我去洗洗手，喝点水。',
+              pinyin: 'Hǎo de, wǒ qù xǐxishǒu, hē diǎn shuǐ.',
+              meaning: 'Baik, saya cuci tangan sebentar lalu minum sedikit air.',
+              correct: true,
+              feedback: 'Natural! Reduplikasi 洗洗手 memberi kesan santai dan sebentar.'
+            },
+            {
+              hanzi: '不要，我要穿新衣服出门。',
+              pinyin: 'Bú yào, wǒ yào chuān xīn yīfu chūmén.',
+              meaning: 'Tidak mau, saya mau pakai baju baru keluar pintu.',
+              correct: false,
+              feedback: 'Tadi kamu bilang sangat lelah dan tugasmu menerima saran istirahat.'
+            },
+            {
+              hanzi: '桌子上的票是我的。',
+              pinyin: 'Zhuōzi shàng de piào shì wǒ de.',
+              meaning: 'Tiket di atas meja itu milik saya.',
+              correct: false,
+              feedback: 'Topik saat ini adalah mencuci tangan dan istirahat sebentar.'
+            }
+          ],
+          builderTokens: ['好的', '我去', '洗洗手', '喝点', '水'],
+          builderDistractors: ['出门', '吃']
+        },
+        {
+          npc: {
+            hanzi: '桌子上还有红茶和米饭，你想看看电影吗？',
+            pinyin: 'Zhuōzi shàng hái yǒu hóngchá hé mǐfàn, nǐ xiǎng kànkan diànyǐng ma?',
+            meaning: 'Di atas meja masih ada teh hitam dan nasi, kamu mau nonton film sebentar?'
+          },
+          goal: 'Jawab setelah makan malam kamu mau menonton sebentar bersamanya.',
+          options: [
+            {
+              hanzi: '好啊！吃过晚饭，我们一起看看。',
+              pinyin: 'Hǎo a! Chīguo wǎnfàn, wǒmen yìqǐ kànkan.',
+              meaning: 'Boleh! Setelah makan malam, kita tonton sebentar bersama.',
+              correct: true,
+              feedback: 'Mantap! 看看 memakai reduplikasi kata kerja untuk aktivitas santai.'
+            },
+            {
+              hanzi: '我没去过电影院。',
+              pinyin: 'Wǒ méi qùguo diànyǐngyuàn.',
+              meaning: 'Saya belum pernah pergi ke bioskop.',
+              correct: false,
+              feedback: 'Temanmu mengajak nonton santai di rumah, belum menjawab mau atau tidak.'
+            },
+            {
+              hanzi: '电脑坏了，我不能上班。',
+              pinyin: 'Diànnǎo huài le, wǒ bù néng shàngbān.',
+              meaning: 'Komputer rusak, saya tidak bisa kerja.',
+              correct: false,
+              feedback: 'Tidak nyambung dengan ajakan menonton setelah makan.'
+            }
+          ],
+          builderTokens: ['好啊', '吃过', '晚饭', '我们一起', '看看'],
+          builderDistractors: ['不看', '睡觉']
+        },
+        {
+          npc: {
+            hanzi: '明天周末，要不要早上送我到车站？',
+            pinyin: 'Míngtiān zhōumò, yào bu yào zǎoshang sòng wǒ dào chēzhàn?',
+            meaning: 'Besok akhir pekan, mau antar saya ke stasiun pagi-pagi?'
+          },
+          goal: 'Jawab tentu saja, besok pagi kamu akan mengantarnya dengan mobil.',
+          options: [
+            {
+              hanzi: '没问题，明天早上我开车送你！',
+              pinyin: 'Méi wèntí, míngtiān zǎoshang wǒ kāichē sòng nǐ!',
+              meaning: 'Tidak masalah, besok pagi saya menyetir mengantarmu!',
+              correct: true,
+              feedback: 'Bagus sekali! 送你 (sòng nǐ) tepat dipakai untuk mengantar seseorang.'
+            },
+            {
+              hanzi: '因为下雨，所以我很喜欢绿色。',
+              pinyin: 'Yīnwèi xià yǔ, suǒyǐ wǒ hěn xǐhuan lǜsè.',
+              meaning: 'Karena hujan, maka saya suka warna hijau.',
+              correct: false,
+              feedback: 'Tidak menjawab permintaan teman untuk mengantar ke stasiun.'
+            },
+            {
+              hanzi: '你别回来太晚！',
+              pinyin: 'Nǐ bié huílai tài wǎn!',
+              meaning: 'Kamu jangan pulang terlalu malam!',
+              correct: false,
+              feedback: 'Belum menjawab apakah kamu bersedia mengantarnya besok pagi.'
+            }
+          ],
+          builderTokens: ['没问题', '明天早上', '我开车', '送', '你'],
+          builderDistractors: ['接', '晚上']
+        }
+      ],
+      closing: {
+        hanzi: '太谢谢你了！先吃饭休息吧。',
+        pinyin: 'Tài xièxie nǐ le! Xiān chīfàn xiūxi ba.',
+        meaning: 'Terima kasih banyak! Ayo makan dan istirahat dulu.'
+      }
+    },
+
+    // ==================== 10. BELANJA & MEMILIH WARNA ====================
+    {
+      id: 'pilih-warna',
+      title: 'Belanja & Memilih Warna',
+      titleHanzi: '选色试穿',
+      level: 'HSK 2',
+      partnerName: 'Penjaga Toko',
+      partnerSeal: '色',
+      partnerRole: 'Penjaga toko pakaian',
+      setting: 'Kamu masuk ke sebuah toko pakaian baru dan memilih warna baju sambil mencobanya.',
+      turns: [
+        {
+          npc: {
+            hanzi: '欢迎光临！您来过这家新店吗？',
+            pinyin: 'Huānyíng guānglín! Nín láiguo zhè jiā xīn diàn ma?',
+            meaning: 'Selamat datang! Apakah Anda pernah datang ke toko baru ini?'
+          },
+          goal: 'Jawab belum pernah ke sini, katakan kamu ingin melihat-lihat pakaian.',
+          options: [
+            {
+              hanzi: '没来过，我想进去看看衣服。',
+              pinyin: 'Méi láiguo, wǒ xiǎng jìnqu kànkan yīfu.',
+              meaning: 'Belum pernah datang, saya ingin masuk melihat-lihat pakaian.',
+              correct: true,
+              feedback: 'Tepat! Bentuk negatif pengalaman 过 selalu memakai 没 (没来过), bukan 不.'
+            },
+            {
+              hanzi: '不来过，我是做菜的。',
+              pinyin: 'Bù láiguo, wǒ shì zuòcài de.',
+              meaning: 'Tidak pernah datang, saya tukang masak.',
+              correct: false,
+              feedback: 'Tata bahasa keliru: pengalaman 过 harus dinegasikan dengan 没 (没来过), bukan 不.'
+            },
+            {
+              hanzi: '我已经做完作业了。',
+              pinyin: 'Wǒ yǐjīng zuòwán zuòyè le.',
+              meaning: 'Saya sudah selesai mengerjakan PR.',
+              correct: false,
+              feedback: 'Tidak berkaitan dengan pertanyaan apakah pernah datang ke toko.'
+            }
+          ],
+          builderTokens: ['没来过', '我想', '进去', '看看', '衣服'],
+          builderDistractors: ['不来过', '买票']
+        },
+        {
+          npc: {
+            hanzi: '您喜欢什么颜色？这里有白色的、绿色的和黑色的。',
+            pinyin: 'Nín xǐhuan shénme yánsè? Zhèlǐ yǒu báisè de, lǜsè de hé hēisè de.',
+            meaning: 'Anda suka warna apa? Di sini ada yang putih, hijau, dan hitam.'
+          },
+          goal: 'Tanyakan apakah ada yang berwarna merah karena kamu menyukai warna merah.',
+          options: [
+            {
+              hanzi: '有红色的吗？因为我喜欢红色。',
+              pinyin: 'Yǒu hóngsè de ma? Yīnwèi wǒ xǐhuan hóngsè.',
+              meaning: 'Ada yang berwarna merah? Karena saya suka warna merah.',
+              correct: true,
+              feedback: 'Bagus! Frasa 红色的 berarti "(barang) yang berwarna merah" dan 因为 memberi alasan.'
+            },
+            {
+              hanzi: '我只要白色的猫。',
+              pinyin: 'Wǒ zhǐ yào báisè de māo.',
+              meaning: 'Saya hanya mau kucing berwarna putih.',
+              correct: false,
+              feedback: 'Ini toko pakaian, bukan toko hewan peliharaan.'
+            },
+            {
+              hanzi: '黑色太高了，我不喝。',
+              pinyin: 'Hēisè tài gāo le, wǒ bù hē.',
+              meaning: 'Hitam terlalu tinggi, saya tidak minum.',
+              correct: false,
+              feedback: 'Susunan kata ini tidak masuk akal untuk memilih warna baju.'
+            }
+          ],
+          builderTokens: ['有', '红色的吗', '因为我', '喜欢', '红色'],
+          builderDistractors: ['黑色', '所以']
+        },
+        {
+          npc: {
+            hanzi: '有！这件红色的很好看，您以前穿过吗？',
+            pinyin: 'Yǒu! Zhè jiàn hóngsè de hěn hǎokàn, nín yǐqián chuānguò ma?',
+            meaning: 'Ada! Yang merah ini bagus sekali, apakah Anda sebelumnya pernah memakainya?'
+          },
+          goal: 'Jawab kamu belum pernah memakai warna merah, jadi kamu ingin mencobanya sebentar.',
+          options: [
+            {
+              hanzi: '我没穿过红色的，所以想试试。',
+              pinyin: 'Wǒ méi chuānguò hóngsè de, suǒyǐ xiǎng shìshi.',
+              meaning: 'Saya belum pernah memakai yang merah, jadi ingin mencoba sebentar.',
+              correct: true,
+              feedback: 'Sempurna! Memadukan 没穿过 (belum pernah pakai), 所以 (maka), dan 试试 (coba sebentar).'
+            },
+            {
+              hanzi: '我穿过绿色，所以我不买。',
+              pinyin: 'Wǒ chuānguò lǜsè, suǒyǐ wǒ bù mǎi.',
+              meaning: 'Saya pernah pakai hijau, jadi saya tidak beli.',
+              correct: false,
+              feedback: 'Belum menjawab apakah kamu pernah memakai warna merah dan ingin mencoba.'
+            },
+            {
+              hanzi: '房间里有一张大桌子。',
+              pinyin: 'Fángjiān lǐ yǒu yì zhāng dà zhuōzi.',
+              meaning: 'Di dalam kamar ada satu meja besar.',
+              correct: false,
+              feedback: 'Tidak nyambung dengan tawaran mencoba baju merah.'
+            }
+          ],
+          builderTokens: ['我', '没穿过', '红色的', '所以想', '试试'],
+          builderDistractors: ['黑色的', '不试']
+        },
+        {
+          npc: {
+            hanzi: '您穿这件红色的非常好看！还要别的颜色吗？',
+            pinyin: 'Nín chuān zhè jiàn hóngsè de fēicháng hǎokàn! Hái yào bié de yánsè ma?',
+            meaning: 'Anda memakai yang merah ini sangat bagus! Mau warna lainnya juga?'
+          },
+          goal: 'Katakan kamu juga ingin melihat yang hijau, karena harganya sangat terjangkau.',
+          options: [
+            {
+              hanzi: '我也要看看绿色的，谢谢你！',
+              pinyin: 'Wǒ yě yào kànkan lǜsè de, xièxie nǐ!',
+              meaning: 'Saya juga mau lihat-lihat yang warna hijau, terima kasih!',
+              correct: true,
+              feedback: 'Pas sekali! 绿色的 merujuk pada baju yang berwarna hijau.'
+            },
+            {
+              hanzi: '别给我看白色的票。',
+              pinyin: 'Bié gěi wǒ kàn báisè de piào.',
+              meaning: 'Jangan perlihatkan tiket putih ke saya.',
+              correct: false,
+              feedback: 'Tidak berkaitan dengan memilih warna pakaian.'
+            },
+            {
+              hanzi: '我走了，明天要去医院。',
+              pinyin: 'Wǒ zǒu le, míngtiān yào qù yīyuàn.',
+              meaning: 'Saya pergi dulu, besok mau ke rumah sakit.',
+              correct: false,
+              feedback: 'Belum menjawab apakah mau melihat warna lain.'
+            }
+          ],
+          builderTokens: ['我也要', '看看', '绿色的', '谢谢', '你'],
+          builderDistractors: ['黑色的', '不要']
+        }
+      ],
+      closing: {
+        hanzi: '好的，请这边试穿！欢迎下次再来。',
+        pinyin: 'Hǎo de, qǐng zhèbiān shìchuān! Huānyíng xià cì zài lái.',
+        meaning: 'Baik, silakan coba di sebelah sini! Selamat datang kembali lain kali.'
+      }
+    }
+  ];
+
+  window.HANZI_GRAMMAR = [
+    {
+      id: 'gr-hui',
+      pattern: '会 + Kata Kerja',
+      level: 'HSK 1',
+      title: 'Bisa karena belajar / terampil',
+      explanation: 'Dipakai untuk menyatakan kemampuan yang dikuasai melalui belajar atau latihan (seperti berbicara bahasa asing, memasak, mengemudi). Bentuk negatifnya adalah 不会 (bú huì).',
+      example: {
+        hanzi: '我会做中国菜。',
+        pinyin: 'Wǒ huì zuò Zhōngguócài.',
+        meaning: 'Saya bisa memasak masakan Tiongkok.'
+      }
+    },
+    {
+      id: 'gr-xiang',
+      pattern: '想 + Kata Kerja',
+      level: 'HSK 1',
+      title: 'Ingin / berencana melakukan sesuatu',
+      explanation: 'Menunjukkan niat, keinginan, atau rencana di dalam hati sebelum bertindak. Untuk menolak keinginan, gunakan 不想 (bù xiǎng).',
+      example: {
+        hanzi: '周末我想去书店买书。',
+        pinyin: 'Zhōumò wǒ xiǎng qù shūdiàn mǎi shū.',
+        meaning: 'Akhir pekan saya ingin pergi ke toko buku membeli buku.'
+      }
+    },
+    {
+      id: 'gr-zai',
+      pattern: '在 + Tempat + Kata Kerja',
+      level: 'HSK 1',
+      title: 'Menyatakan lokasi suatu aksi',
+      explanation: 'Dalam tata bahasa Mandarin, keterangan tempat (在 + lokasi) diletakkan SEBELUM kata kerja, bukan di akhir kalimat seperti bahasa Indonesia.',
+      example: {
+        hanzi: '她在医院工作。',
+        pinyin: 'Tā zài yīyuàn gōngzuò.',
+        meaning: 'Dia bekerja di rumah sakit.'
+      }
+    },
+    {
+      id: 'gr-time',
+      pattern: 'Jam + 点 (+ 分 / 半)',
+      level: 'HSK 1',
+      title: 'Menyebut waktu jam dan setengah',
+      explanation: 'Gunakan 点 (diǎn) untuk pukul, 分 (fēn) untuk menit, dan 半 (bàn) untuk lewat 30 menit. Catatan penting: pukul 2 selalu memakai 两点 (liǎng diǎn), bukan 二点.',
+      example: {
+        hanzi: '我早上七点半去学校。',
+        pinyin: 'Wǒ zǎoshang qī diǎn bàn qù xuéxiào.',
+        meaning: 'Saya pergi ke sekolah pukul tujuh lewat tiga puluh pagi.'
+      }
+    },
+    {
+      id: 'gr-shide',
+      pattern: '是 + [Waktu/Tempat/Cara] + Kata Kerja + 的',
+      level: 'HSK 2',
+      title: 'Menekankan detail kejadian yang sudah terjadi',
+      explanation: 'Dipakai saat kejadiannya sudah pasti terjadi di masa lampau, dan pembicara ingin menyoroti kapan, di mana, atau dengan cara apa hal itu terjadi. Pada bentuk negatif, hanya 不 boleh diletakkan sebelum 是 (不是……的).',
+      example: {
+        hanzi: '我们是坐出租车来的。',
+        pinyin: 'Wǒmen shì zuò chūzūchē lái de.',
+        meaning: 'Kami datang dengan naik taksi.'
+      }
+    },
+    {
+      id: 'gr-haishi',
+      pattern: '还是……吧',
+      level: 'HSK 2',
+      title: 'Memberi saran atau pilihan lebih baik',
+      explanation: 'Setelah mempertimbangkan situasi (misalnya jarak jauh atau cuaca hujan), 还是……吧 dipakai untuk mengusulkan pilihan yang dirasa paling bijak.',
+      example: {
+        hanzi: '外面下雨了，我们还是在家喝茶吧。',
+        pinyin: 'Wàimiàn xià yǔ le, wǒmen háishi zài jiā hē chá ba.',
+        meaning: 'Di luar hujan, sebaiknya kita minum teh di rumah saja.'
+      }
+    },
+    {
+      id: 'gr-wan',
+      pattern: 'Kata Kerja + 完 (+ 了)',
+      level: 'HSK 2',
+      title: 'Komplemen hasil: tuntas dikerjakan',
+      explanation: 'Menempelkan 完 tepat di belakang kata kerja menegaskan bahwa aktivitas tersebut sudah rampung atau habis. Bentuk negatifnya wajib memakai 没 / 没有 (还没做完).',
+      example: {
+        hanzi: '我吃完了午饭再去看书。',
+        pinyin: 'Wǒ chīwán le wǔfàn zài qù kàn shū.',
+        meaning: 'Setelah saya selesai makan siang, baru pergi membaca buku.'
+      }
+    },
+    {
+      id: 'gr-redup',
+      pattern: 'AA / A一A / A了A / AB一下',
+      level: 'HSK 2',
+      title: 'Reduplikasi kata kerja (santai & sebentar)',
+      explanation: 'Mengulang kata kerja (看看, 试试) atau menambahkan 一下 (休息一下) membuat nada kalimat terdengar lebih santai, sopan, dan menunjukkan aksi berlangsung sebentar atau bersifat mencoba.',
+      example: {
+        hanzi: '你试试这件红色的衣服吧！',
+        pinyin: 'Nǐ shìshi zhè jiàn hóngsè de yīfu ba!',
+        meaning: 'Coba deh baju berwarna merah ini sebentar!'
+      }
+    },
+    {
+      id: 'gr-guo',
+      pattern: 'Kata Kerja + 过',
+      level: 'HSK 2',
+      title: 'Pengalaman di masa lalu (pernah / belum)',
+      explanation: 'Partikel aspek 过 di belakang kata kerja menyatakan pengalaman yang pernah dialami sebelumnya. Untuk menyatakan "belum pernah", gunakan 没 / 没有 + Kata Kerja + 过 (tanpa 了).',
+      example: {
+        hanzi: '我没去过那个新店。',
+        pinyin: 'Wǒ méi qùguo nàge xīn diàn.',
+        meaning: 'Saya belum pernah pergi ke toko baru itu.'
+      }
+    },
+    {
+      id: 'gr-yinwei',
+      pattern: '因为……，所以……',
+      level: 'HSK 2',
+      title: 'Menyatakan hubungan sebab dan akibat',
+      explanation: '因为 (karena) memperkenalkan alasan, sedangkan 所以 (maka / oleh karena itu) memperkenalkan hasilnya. Keduanya boleh dipakai berpasangan atau salah satu saja.',
+      example: {
+        hanzi: '因为今天很累，所以我想早点休息。',
+        pinyin: 'Yīnwèi jīntiān hěn lèi, suǒyǐ wǒ xiǎng zǎodiǎn xiūxi.',
+        meaning: 'Karena hari ini sangat lelah, maka saya ingin istirahat lebih awal.'
+      }
     }
   ];
 })();

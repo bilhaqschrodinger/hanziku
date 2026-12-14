@@ -402,6 +402,66 @@
     return { firstTime: firstTime, gainedXp: gainedXp };
   }
 
+  function exportBackup() {
+    return JSON.stringify(
+      {
+        app: 'HanziKu',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        progress: state,
+        custom: customChars
+      },
+      null,
+      2
+    );
+  }
+
+  function importBackup(rawJson) {
+    let parsed;
+    try {
+      parsed = JSON.parse(rawJson);
+    } catch (e) {
+      throw new Error('File backup tidak valid (bukan format JSON).');
+    }
+    if (!parsed || typeof parsed !== 'object' || !parsed.progress || typeof parsed.progress !== 'object') {
+      throw new Error('Struktur file backup HanziKu tidak dikenali.');
+    }
+
+    const base = defaultProgress();
+    const importedProgress = {
+      cards:
+        parsed.progress.cards && typeof parsed.progress.cards === 'object'
+          ? parsed.progress.cards
+          : {},
+      completedDialogs: Array.isArray(parsed.progress.completedDialogs)
+        ? parsed.progress.completedDialogs.slice()
+        : [],
+      stats: Object.assign(
+        base.stats,
+        parsed.progress.stats && typeof parsed.progress.stats === 'object'
+          ? parsed.progress.stats
+          : {}
+      )
+    };
+
+    const importedCustom = Array.isArray(parsed.custom)
+      ? parsed.custom.filter(function (c) {
+          return c && c.id && c.hanzi && c.pinyin && c.meaning;
+        })
+      : [];
+
+    state = importedProgress;
+    customChars = importedCustom;
+    saveProgress(state);
+    saveCustom(customChars);
+
+    return {
+      cardsCount: Object.keys(state.cards).length,
+      customCount: customChars.length,
+      dialogsCount: state.completedDialogs.length
+    };
+  }
+
   window.HanziStore = {
     MASTERY_LABELS: MASTERY_LABELS,
     getAllCharacters: getAllCharacters,
@@ -420,6 +480,8 @@
     resetProgress: resetProgress,
     getCompletedDialogs: getCompletedDialogs,
     isDialogCompleted: isDialogCompleted,
-    markDialogCompleted: markDialogCompleted
+    markDialogCompleted: markDialogCompleted,
+    exportBackup: exportBackup,
+    importBackup: importBackup
   };
 })();

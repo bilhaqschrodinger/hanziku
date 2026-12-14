@@ -4,12 +4,12 @@ Aplikasi web statis untuk latihan menghafal **Hanzi** secara interaktif, berbaha
 
 ## Fitur
 
-- **7 mode latihan:** Tebak, Cocokkan, Rakit, Kartu & Tulis, Percakapan, Asal-Usul, dan Kamus.
-- **6 skenario percakapan harian** (Pilih Balasan & Susun Kalimat) lengkap dengan audio normal/pelan dan klik Hanzi langsung di dalam balon chat.
-- **96 Hanzi** dalam 8 kategori: Angka & Dasar, Alam & Unsur, Orang & Keluarga, Kata Kerja Harian, Waktu & Tempat, Sifat & Perasaan, Makanan & Alam Sekitar, serta Percakapan Inti.
+- **7 mode latihan:** Tebak (Hanzi ke Arti, Arti ke Hanzi, Hanzi ke Pinyin/Nada, dan Suara ke Hanzi), Cocokkan, Rakit, Kartu & Tulis (dengan kanvas Tianzi Ge & undo goresan), Percakapan, Asal-Usul, dan Kamus.
+- **10 skenario percakapan harian** (Pilih Balasan & Susun Kalimat) + **10 pola kalimat inti HSK 1–2**, lengkap dengan audio normal/pelan dan klik Hanzi langsung di dalam balon chat.
+- **144 Hanzi** dalam 12 kategori tematik (HSK 1–2), lengkap dengan asal-usul sejarah & filosofi bentuknya.
 - **Pelacakan mastery** per karakter (Baru → Belajar → Familiar → Hafal) dan **streak harian**.
 - **Audio pelafalan** memakai Web Speech API.
-- **Progres tersimpan di `localStorage`**, jadi tetap jalan offline dan tanpa akun.
+- **Progres tersimpan di `localStorage`** dengan dukungan **Ekspor / Impor backup JSON** agar progres bisa dipindahkan antar perangkat atau antara lokal dan GitHub Pages.
 
 ## Menjalankan
 

@@ -726,6 +726,350 @@
       era: 'Aksara Segel (小篆) → Penyederhanaan 1956',
       history: 'Dalam bentuk klasiknya 愛, di bagian tengah tepat di bawah atap pelindung terdapat radikal hati (心), sedangkan di bawahnya ada kaki berjalan perlahan (夂)—seolah menggambarkan kasih sayang yang tulus dari lubuk hati. Pada tahun 1956, bagian tengah 心 diganti dengan 友 (sahabat) mengikuti tulisan kursif agar lebih cepat ditulis menjadi 爱.',
       philosophy: 'Bentuk klasiknya 愛 menaruh "hati" tepat di pusat kata, mengingatkan bahwa cinta sejati berakar pada ketulusan hati.'
+    },
+
+    // ==================== 9. JADWAL, KERJA & HOBI ====================
+    xing: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Tulang Ramalan & Aksara Perunggu',
+      history: 'Di Tulang Ramalan, 曐 digambar sebagai tiga bulatan cahaya kecil di langit (晶) di atas tumbuhan 生 (bunyi shēng/xīng). Bentuk akhirnya 星 meringkas tiga matahari menjadi satu 日 di atas 生; karena benda langit dipakai melacak waktu, 星 lalu masuk ke kata 星期 (minggu/pekan).',
+      philosophy: 'Cahaya yang lahir di langit malam menuntun manusia mengukur peredaran hari dan pekan.'
+    },
+    'qi-period': {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Perunggu & Segel',
+      history: 'Menggabungkan komponen bunyi 其 (qí, awalnya gambar keranjang anyaman) dengan radikal bulan (月) sebagai penunjuk waktu. Karena peredaran bulan dari purnama ke bulan baru terjadi dalam siklus tetap, 期 dipakai untuk menyebut jangka waktu, janji temu, dan hari dalam sepekan.',
+      philosophy: 'Siklus bulan di langit menjadi kalender alami bagi janji dan jadwal manusia.'
+    },
+    'hao-num': {
+      formation: 'compound',
+      trad: '號',
+      era: 'Tulang Ramalan → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 號 memadukan mulut berteriak keras (号) dengan radikal harimau (虍) yang melambangkan suara auman lantang. Dalam penyederhanaan modern, bagian harimau dihapus sehingga kembali ke bentuk dasar 号: mulut di atas tarikan napas untuk menyerukan nomor atau tanggal.',
+      philosophy: 'Seruan lantang menjadi tanda pengenal urutan—mulai dari tanggal kalender hingga nomor.'
+    },
+    hui: {
+      formation: 'compound',
+      trad: '會',
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Bentuk klasiknya 會 melukiskan tutup wadah yang mengatup rapat di atas wadah makanan tempat semua isi berkumpul bersama. Bentuk sederhana 会 diambil dari tulisan kursif: atap pertemuan 人 di atas awan ucapan 云, melambangkan perkumpulan sekaligus kemampuan yang dikuasai lewat belajar.',
+      philosophy: 'Pertemuan banyak gagasan melahirkan pemahaman dan keahlian baru.'
+    },
+    zuo: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Klerikal & Reguler',
+      history: 'Merupakan varian kata kerja yang muncul belakangan untuk membedakan arti "membuat/mengerjakan" dari 作 (zuò). Menggabungkan radikal orang berdiri (亻) dengan 故 (gù, sebab/urusan) sebagai penanda bunyi sekaligus gambaran manusia yang menggarap suatu urusan.',
+      philosophy: 'Ketika manusia turun tangan menggarap suatu urusan, lahirlah karya nyata.'
+    },
+    fan: {
+      formation: 'phonosemantic',
+      trad: '飯',
+      era: 'Aksara Segel & Klerikal',
+      history: 'Menggunakan radikal makanan (食 di bentuk klasik 飯, diringkas menjadi 饣 pada bentuk sederhana) dipadukan dengan komponen bunyi 反 (fǎn). Awalnya berarti nasi matang dari beras atau jawawut, lalu meluas menjadi sebutan umum untuk hidangan makan.',
+      philosophy: 'Radikal pangan menandai makanan pokok sebagai penopang tenaga harian.'
+    },
+    dian: {
+      formation: 'pictograph',
+      trad: '電',
+      era: 'Tulang Ramalan → Penyederhanaan 1956',
+      history: 'Di Tulang Ramalan, 電 awalnya hanya berupa garis kilatan petir menyambar; pada Aksara Segel ditambahkan radikal hujan (雨) di atasnya menjadi 電 karena kilat selalu muncul saat badai hujan. Reformasi 1956 menyederhanakannya menjadi 电 yang langsung menonjolkan kilatan petirnya.',
+      philosophy: 'Kilatan petir dari langit menjadi nama bagi energi listrik modern.'
+    },
+    nao: {
+      formation: 'phonosemantic',
+      trad: '腦',
+      era: 'Aksara Segel & Klerikal',
+      history: 'Bentuk klasiknya 腦 memakai radikal daging/tubuh (月/肉) dengan bagian kanan bergambar rambut, tengkorak, dan isinya. Bentuk modern 脑 mempertahankan radikal tubuh di kiri dan meringkas bagian tengkorak serta jaringan saraf di kanan.',
+      philosophy: 'Organ di dalam ruang kepala yang terlindung tengkorak adalah pusat pikiran dan ingatan.'
+    },
+    'xi-joy': {
+      formation: 'compound',
+      trad: null,
+      era: 'Tulang Ramalan (甲骨文, ~1200 SM)',
+      history: 'Bagian atas 喜 (壴) adalah gambar genderang perayaan berhias jumbai di atas dudukan kayu, sedangkan bagian bawahnya adalah mulut (口) yang tertawa gembira. Di Tiongkok kuno, menabuh genderang sambil bersorak adalah perayaan atas kabar baik atau panen.',
+      philosophy: 'Tabuhan musik dan tawa mulut bersama menciptakan suasana sukacita.'
+    },
+    huan: {
+      formation: 'phonosemantic',
+      trad: '歡',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 歡 memiliki burung berjambul (雚) di sebelah kiri dan orang membuka mulut berseru (欠) di sebelah kanan. Pada penyederhanaan 1956, bagian kiri yang rumit diganti dengan simbol tangan 又, menjaga kesan seseorang yang melambai gembira.',
+      philosophy: 'Tangan terbuka dan seruan ceria menjadi ekspresi kebahagiaan saat bertemu.'
+    },
+    'dian-dot': {
+      formation: 'phonosemantic',
+      trad: '點',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 點 memakai radikal hitam/jelaga (黑) dan 占 (zhān) untuk arti "titik tinta hitam kecil". Bentuk sederhana 点 mengganti 黑 dengan 占 dan empat titik api 灬 di bawahnya sehingga jauh lebih ringkas saat dipakai menulis jam waktu.',
+      philosophy: 'Satu titik kecil di atas papan menjadi penanda presisi waktu dan tanda baca.'
+    },
+    'ban-half': {
+      formation: 'ideograph',
+      trad: null,
+      era: 'Aksara Perunggu & Segel',
+      history: 'Terdiri atas radikal pisau/pembagi 八 ("memisah menjadi dua") tepat di atas gambar seekor kerbau (牛). Dalam masyarakat kuno, membelah seekor hewan ternak menjadi dua bagian simetris melahirkan konsep tepat "setengah".',
+      philosophy: 'Satu garis tengah yang membelah keutuhan menjadi dua bagian sama besar adalah definisi setengah.'
+    },
+
+    // ==================== 10. BELANJA, TEMPAT & AKTIVITAS ====================
+    mai: {
+      formation: 'compound',
+      trad: '買',
+      era: 'Tulang Ramalan → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 買 menggabungkan jaring/keranjang (网) di atas kerang mata uang kuno (贝)—menggambarkan tindakan menukar uang kerang untuk membawa pulang barang dalam keranjang. Bentuk sederhana 买 meringkas kerang menjadi 头 di bagian bawah.',
+      philosophy: 'Menukar nilai demi mengisi keranjang kebutuhan merupakan awal kegiatan jual beli.'
+    },
+    xiang: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Segel (小篆)',
+      history: 'Memadukan 相 (xiāng, mata memandang pohon untuk menilai) di atas radikal hati (心). Ketika sesuatu sudah tidak ada di depan mata namun bayangannya masih muncul di dalam hati, terjadilah aktivitas berpikir, merindukan, atau berkeinginan.',
+      philosophy: 'Pikiran dan keinginan tumbuh saat hati memandang kembali bayangan di ingatan.'
+    },
+    'zuo-sit': {
+      formation: 'compound',
+      trad: null,
+      era: 'Tulang Ramalan (甲骨文, ~1200 SM)',
+      history: 'Di Tulang Ramalan dan Perunggu, 坐 menggambarkan dua orang (从) saling berhadapan duduk di atas tanah (土) untuk berdiskusi atau beristirahat—mengingat masyarakat Tiongkok kuno terbiasa duduk bersimpuh di atas tikar lantai.',
+      philosophy: 'Dua manusia yang duduk setara di atas bumi melambangkan dialog dan ketenangan.'
+    },
+    che: {
+      formation: 'pictograph',
+      trad: '車',
+      era: 'Tulang Ramalan (甲骨文, ~1200 SM)',
+      history: 'Bentuk klasiknya 車 adalah gambar kereta kuda dilihat dari atas: kotak tempat duduk di tengah, dua roda besar di kiri-kanan, dan gandar panjang di tengahnya. Bentuk modern 车 diambil dari gaya tulisan kursif yang menyambung roda dan gandar dalam empat goresan.',
+      philosophy: 'Roda yang berputar di atas poros mengantarkan manusia melampaui batas jarak.'
+    },
+    'ban-work': {
+      formation: 'compound',
+      trad: null,
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Menempatkan dua potong batu giok (玉/王) dengan sebilah pisau (刂) tepat di tengahnya. Makna aslinya adalah "membagi giok secara adil", yang kemudian berkembang menjadi pembagian tugas bergiliran—seperti giliran kerja (上班/下班) dan kelompok kelas.',
+      philosophy: 'Pembagian tugas yang adil seperti membelah giok menjaga keteraturan kerja sama.'
+    },
+    ke: {
+      formation: 'phonosemantic',
+      trad: '課',
+      era: 'Aksara Segel (小篆)',
+      history: 'Menggabungkan radikal ucapan (言/讠) dengan 果 (guǒ, buah) sebagai penunjuk bunyi sekaligus gagasan "hasil yang diuji". Pada awalnya bermakna menguji kemampuan atau menilai hasil belajar lewat tanya jawab lisan.',
+      philosophy: 'Belajar di kelas adalah percakapan terarah yang membuahkan pemahaman.'
+    },
+    'yuan-court': {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Klerikal & Reguler',
+      history: 'Menggunakan radikal gundukan/tembok keliling (阝) di kiri dan 完 (wán, utuh) di kanan sebagai penunjuk bunyi sekaligus makna "dikelilingi tembok pelindung secara utuh". Dari arti halaman berpagar, maknanya meluas ke gedung lembaga seperti rumah sakit (医院).',
+      philosophy: 'Dinding yang melingkupi ruang bersama memberi wadah bagi layanan publik.'
+    },
+    'yi-med': {
+      formation: 'compound',
+      trad: '醫',
+      era: 'Tulang Ramalan → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 醫 sangat kaya detail: di kiri atas ada kotak berisi anak panah/jarum bedah (医), di kanan atas tangan memegang alat, dan di bawah ada guci arak obat (酉) karena arak dahulu dipakai sebagai disinfektan dan pelarut herbal. Bentuk modern 医 mengambil bagian kotak jarumnya saja.',
+      philosophy: 'Ketelitian mengeluarkan sumber sakit dan meracik obat adalah inti ilmu penyembuhan.'
+    },
+    'dian-shop': {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Klerikal & Reguler',
+      history: 'Terdiri atas radikal atap bangunan lebar (广) dan 占 (zhàn, menempati tempat). Menggambarkan bangunan beratap tempat pedagang menempati lapak untuk menjual barang atau menjamu pelancong.',
+      philosophy: 'Ruang beratap tempat bertemunya kebutuhan dan penyedia jasa melahirkan kedai dan toko.'
+    },
+    fang: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Segel (小篆)',
+      history: 'Menggabungkan radikal pintu tunggal (户, kamar dalam rumah) dengan 方 (fāng, persegi/arah sekaligus petunjuk bunyi). Dalam arsitektur halaman Tiongkok kuno, 房 merujuk pada ruang kamar samping yang berbentuk persegi rapi.',
+      philosophy: 'Pintu yang menjaga batas ruang persegi menciptakan tempat tinggal yang privat dan nyaman.'
+    },
+    mao: {
+      formation: 'phonosemantic',
+      trad: '貓',
+      era: 'Aksara Segel & Klerikal',
+      history: 'Menggunakan radikal hewan bertaring/bercakar (豸 pada bentuk kuno atau 犭 pada modern) dipadukan dengan 苗 (miáo, tunas sawah sekaligus peniru bunyi "meong"). Kucing dipelihara di lumbung desa untuk menjaga hasil panen dari tikus.',
+      philosophy: 'Suara "miao" yang akrab di ladang dan rumah mengabadikan sahabat berbulu penjaga panen.'
+    },
+    zhuo: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Dinasti Song–Ming',
+      history: 'Dahulu ditulis 卓, lalu ditambahkan radikal kayu (木) di bagian bawah untuk menegaskan bahwa benda ini terbuat dari papan kayu berkaki tegak. Meja tinggi baru populer di Tiongkok sejak era Dinasti Tang–Song menggantikan budaya duduk lesehan di tikar.',
+      philosophy: 'Papan kayu yang ditinggikan mengubah cara manusia bekerja, menulis, dan makan bersama.'
+    },
+
+    // ==================== 11. PERJALANAN & INTERAKSI ====================
+    gei: {
+      formation: 'phonosemantic',
+      trad: '給',
+      era: 'Aksara Segel (小篆)',
+      history: 'Memakai radikal benang sutra (糸/纟) dan 合 (hé, menyatukan). Makna awalnya adalah "pasokan yang cukup dan saling melengkapi", karena dahulu kain sutra merupakan barang berharga sekaligus alat bayar; dari arti memasok, maknanya bergeser menjadi "memberi".',
+      philosophy: 'Memberi berawal dari kecukupan yang dibagikan untuk menyatukan hubungan antarmanusia.'
+    },
+    rang: {
+      formation: 'phonosemantic',
+      trad: '讓',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 讓 memakai radikal ucapan (言) dan 襄 (xiāng). Dalam budaya kesopanan Tiongkok, makna aslinya adalah "mengalah dengan hormat" atau mempersilakan orang lain terlebih dahulu, sebelum juga dipakai dalam pola kalimat "membiarkan/menyuruh".',
+      philosophy: 'Kerendahan hati lewat kata-kata yang mempersilakan orang lain adalah inti tata krama.'
+    },
+    'jie-meet': {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Segel (小篆)',
+      history: 'Terdiri atas radikal tangan (扌) di kiri dan 妾 (qiè) sebagai penunjuk bunyi kuno di kanan. Makna dasarnya adalah "menyambung" dua ujung dengan tangan, atau menyambut dan menjemput tamu yang baru tiba.',
+      philosophy: 'Uluran tangan menyambungkan jarak antara tuan rumah dan tamu yang datang.'
+    },
+    bang: {
+      formation: 'phonosemantic',
+      trad: '幫',
+      era: 'Aksara Klerikal → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 幫 memadukan bunyi 封/邦 dengan radikal kain pengikat sepatu (巾). Awalnya berarti bagian kain samping penguat kulit sepatu; karena penguat itu menopang bentuk sepatu agar kokoh, maknanya meluas menjadi "membantu dan mendukung".',
+      philosophy: 'Bantuan yang tulus bagaikan jahitan penguat yang menjaga langkah seseorang tetap kokoh.'
+    },
+    dong: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Dinasti Tang–Song',
+      history: 'Menggabungkan radikal hati/pikiran (忄) dengan 董 (dǒng, menata dan memeriksa dengan teliti). Ketika pikiran yang semula kusut atau bingung selesai ditata oleh hati, seseorang pun mencapai titik "paham" dan mengerti.',
+      philosophy: 'Mengerti bukan sekadar mendengar kata, melainkan menatanya jernih di dalam hati.'
+    },
+    zhan: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Klerikal & Reguler',
+      history: 'Memadukan komponen 立 (berdiri tegak) dan 占 (zhàn, menempati suatu titik). Selain berarti tindakan berdiri, pada zaman dinasti kuno 站 dipakai sebagai nama pos pergantian kuda kurir—yang kini menjadi kata modern untuk halte bus dan stasiun kereta.',
+      philosophy: 'Berdiri menempati satu titik temu melahirkan ruang tunggu bagi para pelancong.'
+    },
+    'yuan-far': {
+      formation: 'phonosemantic',
+      trad: '遠',
+      era: 'Tulang Ramalan → Penyederhanaan 1956',
+      history: 'Memakai radikal jalan kaki (辶) bersama komponen bunyi 袁 (yuán) di bentuk klasik 遠, yang disederhanakan menjadi 元 (yuán) pada 1956. Setiap kata yang berimbuhan radikal 辶 selalu berhubungan dengan perjalanan, arah, atau jarak tempuh.',
+      philosophy: 'Jauh tidak diukur hanya dengan mata, melainkan lewat langkah perjalanan yang ditempuh.'
+    },
+    piao: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Segel & Klerikal',
+      history: 'Bentuk awalnya 票 melukiskan nyala api atau percikan bara ringan yang beterbangan ke atas (berubah wujud menjadi 覀 di atas 示). Karena kertas ringan mudah terbang seperti percikan api, huruf ini kemudian dipakai untuk menyebut secarik kertas tanda bukti atau tiket.',
+      philosophy: 'Secarik kertas tanda bukti menjadi kunci akses menuju perjalanan dan pertunjukan.'
+    },
+    bie: {
+      formation: 'compound',
+      trad: '別',
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Bentuk klasiknya 別 menampilkan pisau (刂) yang memisahkan tulang dari daging, sehingga makna asalnya adalah "memisahkan" atau "berpisah" (seperti dalam kata 告别 perpisahan). Dari arti berbeda/terpisah, ia lalu berkembang menjadi kata larangan halus "jangan".',
+      philosophy: 'Memisahkan jalan agar tidak melangkah ke arah yang keliru melahirkan kata "jangan".'
+    },
+    'hui-back': {
+      formation: 'pictograph',
+      trad: null,
+      era: 'Tulang Ramalan (甲骨文, ~1200 SM)',
+      history: 'Di Tulang Ramalan, 回 digambar persis seperti pusaran air spiral yang berputar berulang kali kembali ke titik semula. Dalam tulisan persegi modern, garis spiral itu dirapikan menjadi dua kotak konsentris yang melambangkan gerak berbalik arah.',
+      philosophy: 'Gerak melingkar yang selalu menuntun kembali ke titik asal adalah makna pulang.'
+    },
+    'xi-wash': {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Segel (小篆)',
+      history: 'Menggabungkan radikal tiga tetes air (氵) dengan 先 (xiān, melangkah di depan/terlebih dahulu). Makna asalnya adalah membasuh kaki dengan air sebelum memasuki ruangan rumah atau upacara—yang kemudian meluas menjadi mencuci apa saja.',
+      philosophy: 'Membasuh diri dengan air lebih dahulu adalah awal kebersihan sebelum melangkah.'
+    },
+    'lei-tired': {
+      formation: 'compound',
+      trad: null,
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Menggabungkan gambar petak sawah (田) di atas dengan tali pengikat atau gulungan benang (糸) di bawah. Dahulu bermakna menumpuk atau mengikat beban berat saat bekerja di ladang—beban yang menumpuk itulah yang membuat tubuh terasa lelah (lèi).',
+      philosophy: 'Beban yang terus bertumpuk tanpa jeda pada akhirnya melahirkan rasa lelah.'
+    },
+
+    // ==================== 12. WARNA, PAKAIAN & SEBAB ====================
+    'wan-done': {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Aksara Segel (小篆)',
+      history: 'Memadukan simbol atap rumah (宀) di atas komponen 元 (yuán, kepala/utuh). Dalam Aksara Segel, makna awalnya adalah membangun atau memelihara rumah hingga utuh sempurna tanpa celah—sehingga berarti "lengkap" dan "selesai".',
+      philosophy: 'Keutuhan suatu karya dari dasar hingga atapnya menandakan tugas telah selesai.'
+    },
+    song: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Di Tulang Ramalan, bagian dalamnya menggambarkan dua tangan memegang obor atau benda untuk mengiringi langkah kaki (辶) seseorang yang hendak bepergian jauh. Tradisi mengantar tamu hingga gerbang depan melestarikan arti "mengantar" dan "menghadiahi".',
+      philosophy: 'Langkah mengiringi keberangkatan sesama menjadi wujud perhatian dan hadiah tulus.'
+    },
+    chuan: {
+      formation: 'compound',
+      trad: null,
+      era: 'Aksara Segel (小篆)',
+      history: 'Terdiri atas radikal gua/lubang (穴) di atas dan gambar gigi taring tajam (牙) di bawah—melukiskan tikus yang menggigit menembus lubang dinding. Dari arti dasar "menembus lubang", maknanya meluas ke aktivitas memasukkan tubuh menembus lubang baju: memakai pakaian.',
+      philosophy: 'Dari gerak menembus celah sempit lahir kata untuk mengenakan pakaian.'
+    },
+    hong: {
+      formation: 'phonosemantic',
+      trad: '紅',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Menggunakan radikal benang sutra (糸/纟) bersama 工 (gōng) sebagai penunjuk bunyi kuno. Di zaman klasik, warna merah pucat pada kain sutra hasil celupan pengrajin tekstil disebut 紅—yang kemudian menjadi kata umum untuk merah cerah lambang sukacita.',
+      philosophy: 'Sehelai sutra yang diwarnai penuh semangat mengabadikan rona merah keberuntungan.'
+    },
+    bai: {
+      formation: 'pictograph',
+      trad: null,
+      era: 'Tulang Ramalan (甲骨文, ~1200 SM)',
+      history: 'Para ahli paleografi masih mendiskusikan gambar asalnya—antara berkas cahaya matahari yang terbit di cakrawala atau sebutir biji padi kupas berwarna putih cerah. Sejak zaman Shang, 白 konsisten dipakai untuk menggambarkan warna putih yang bersih dan terang.',
+      philosophy: 'Kejernihan tanpa noda bagaikan cahaya pagi menjadi simbol warna putih dan ketulusan.'
+    },
+    lv: {
+      formation: 'phonosemantic',
+      trad: '綠',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Memakai radikal benang sutra (糸/纟) dan komponen bunyi 录 (lù). Dalam tradisi pewarnaan tekstil Tiongkok kuno, sebagian besar nama warna pokok memakai radikal sutra karena kain sutra merupakan media pertama yang dicelup berbagai pewarna alami tumbuhan.',
+      philosophy: 'Seni mencelup sutra dengan sari dedaunan menyatukan warna alam ke dalam busana.'
+    },
+    hei: {
+      formation: 'pictograph',
+      trad: null,
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Dalam Aksara Segel, 黑 adalah gambar jendela atau cerobong tungku yang bagian dalamnya menghitam karena jelaga dari kobaran api (炎/灬) di bawahnya. Karena jelaga asap menempel gelap di dinding batu, huruf ini menjadi kata bagi warna hitam.',
+      philosophy: 'Jejak jelaga api yang menggelapkan ruang tungku melahirkan nama untuk warna hitam.'
+    },
+    se: {
+      formation: 'compound',
+      trad: null,
+      era: 'Aksara Perunggu & Segel',
+      history: 'Di Aksara Perunggu dan Segel, 色 menggambarkan sosok manusia membungkuk atau berlutut dekat satu sama lain, yang awalnya merujuk pada "rona atau ekspresi wajah" seseorang (脸色). Dari ekspresi dan rona tampak luar, maknanya meluas menjadi "warna" secara umum.',
+      philosophy: 'Rona wajah yang tampak di permukaan menjadi jembatan makna menuju konsep warna.'
+    },
+    'shi-try': {
+      formation: 'phonosemantic',
+      trad: '試',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Menggabungkan radikal ucapan (言/讠) dengan 式 (shì, pola/standar ukuran). Makna awalnya adalah menguji suatu ucapan atau kemampuan sesuai standar yang berlaku—sebelum meluas menjadi mencoba pakaian, makanan, atau ujian.',
+      philosophy: 'Keberanian mencoba adalah cara menyelaraskan diri dengan ukuran dan pengalaman baru.'
+    },
+    yin: {
+      formation: 'compound',
+      trad: null,
+      era: 'Tulang Ramalan (甲骨文, ~1200 SM)',
+      history: 'Di Tulang Ramalan, 因 jelas melukiskan sosok manusia (大) berbaring nyaman di atas sehelai tikar anyaman atau bantal duduk (囗). Dari arti harfiah "beralas atau bersandar pada sesuatu", maknanya berkembang menjadi "berdasarkan sebab" dan "karena".',
+      philosophy: 'Setiap akibat selalu bersandar pada suatu alas atau sebab yang mendahuluinya.'
+    },
+    suo: {
+      formation: 'phonosemantic',
+      trad: null,
+      era: 'Tulang Ramalan & Aksara Segel',
+      history: 'Memadukan gambar daun pintu (户) di kiri dengan kapak (斤) di kanan. Dalam kitab klasik, makna asalnya adalah suara menebang kayu yang terdengar dari tempat tinggal—sehingga berarti "tempat" atau "apa yang", lalu berpasangan dengan 以 menjadi penghubung "maka/sehingga" (所以).',
+      philosophy: 'Menunjuk titik tempat yang jelas menjembatani alasan menjadi kesimpulan yang pasti.'
+    },
+    'guo-pass': {
+      formation: 'phonosemantic',
+      trad: '過',
+      era: 'Aksara Segel → Penyederhanaan 1956',
+      history: 'Bentuk klasiknya 過 memakai radikal jalan (辶) dan 咼; dalam penyederhanaan 1956 diganti komponen ringkas 寸 (ukuran/waktu) mengikuti tulisan kursif. Setiap aksi yang melangkah melewati batas ruang atau waktu melahirkan makna "melewati" sekaligus "pernah mengalami".',
+      philosophy: 'Apa yang pernah kita lalui di perjalanan waktu tetap tertinggal sebagai pengalaman.'
     }
   };
 })();

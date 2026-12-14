@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Latih hafalan 144 Hanzi HSK 1-2 secara interaktif dengan game tebak, nada Pinyin, cocokkan, rakit radikal, papan tulis Tianzi Ge, percakapan harian, dan sejarah filosofinya.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C4322B'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='2'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='40' font-family='serif' font-weight='700' fill='%23FFFFFF'%3E%E6%B1%89%3C/text%3E%3C/svg%3E">
   <title>HanziKu — Latihan Hafal Hanzi Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +38,7 @@
           <span id="streakCount">0 hari</span>
         </div>
         <div class="metric-pill metric-mastery" id="masteryBadge" title="Jumlah Hanzi yang sudah hafal">
-          <span id="masteryCountText">0/96 Hafal</span>
+          <span id="masteryCountText">0/144 Hafal</span>
         </div>
         <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Suara aktif" title="Aktifkan atau bisukan suara">
           <span id="soundToggleIcon" aria-hidden="true">🔊</span>
@@ -57,6 +59,7 @@
         <div class="segmented" id="tebakSubModes" role="group" aria-label="Tipe kuis tebak">
           <button type="button" class="seg-btn is-active" data-submode="hanzi-to-meaning">Hanzi ke Arti</button>
           <button type="button" class="seg-btn" data-submode="meaning-to-hanzi">Arti ke Hanzi</button>
+          <button type="button" class="seg-btn" data-submode="hanzi-to-pinyin">Hanzi ke Pinyin</button>
           <button type="button" class="seg-btn" data-submode="audio-to-hanzi">Suara ke Hanzi</button>
         </div>
 
@@ -224,7 +227,7 @@
     <section id="view-kartu" class="view-panel" aria-label="Mode Kartu Hafalan dan Latihan Tulis">
       <div class="subbar">
         <div class="subbar-left">
-          <span class="round-progress-label" id="fcCounterText">Kartu 1 / 96</span>
+          <span class="round-progress-label" id="fcCounterText">Kartu 1 / 144</span>
           <span class="mastery-tag" id="fcMasteryBadge">Baru</span>
         </div>
         <div class="subbar-right">
@@ -306,6 +309,7 @@
                 <input type="checkbox" id="traceGhostToggle" checked>
                 <span>Bayangan</span>
               </label>
+              <button type="button" class="btn-ghost" id="traceUndoBtn">Urungkan</button>
               <button type="button" class="btn-ghost" id="traceClearBtn">Hapus</button>
             </div>
           </div>
@@ -326,11 +330,22 @@
               <p class="dash-sub">Latih Hanzi yang sudah kamu hafal lewat dialog nyata. Klik huruf Hanzi mana saja di dalam balon chat untuk langsung melihat arti, radikal, dan sejarahnya.</p>
             </div>
             <div class="metric-pill metric-mastery">
-              <span id="convCompletedSummary">0 / 6 skenario selesai</span>
+              <span id="convCompletedSummary">0 / 10 skenario selesai</span>
             </div>
           </div>
         </div>
         <div id="convScenarioGrid" class="conv-scenario-grid"></div>
+
+        <div class="conv-grammar-section" id="convGrammarSection">
+          <div class="conv-grammar-head">
+            <div>
+              <h3>Pola Kalimat Inti</h3>
+              <p class="dash-sub">10 struktur tata bahasa penting dari HSK 1–2. Klik huruf Hanzi pada contoh kalimat untuk melihat arti dan sejarahnya.</p>
+            </div>
+            <button type="button" class="btn-secondary" id="convGrammarToggleBtn" aria-expanded="false">Buka pola kalimat (10)</button>
+          </div>
+          <div id="convGrammarGrid" class="grammar-grid is-hidden"></div>
+        </div>
       </div>
 
       <div id="convChatRoom" class="is-hidden">
@@ -433,7 +448,7 @@
       </div>
 
       <div class="kamus-count-row">
-        <span id="sejarahCountLabel">Menampilkan 96 asal-usul aksara</span>
+        <span id="sejarahCountLabel">Menampilkan 144 asal-usul aksara</span>
       </div>
 
       <div id="sejarahGrid" class="sejarah-grid"></div>
@@ -449,6 +464,9 @@
           </div>
           <div class="dash-actions">
             <button type="button" class="btn-primary" id="openAddHanziBtn">+ Tambah Hanzi</button>
+            <button type="button" class="btn-secondary" id="exportProgressBtn" title="Unduh file backup progres belajar">Ekspor</button>
+            <button type="button" class="btn-secondary" id="importProgressBtn" title="Pulihkan progres dari file backup">Impor</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" class="is-hidden">
             <button type="button" class="btn-ghost btn-danger-text" id="resetProgressBtn">Reset progres</button>
           </div>
         </div>
@@ -462,7 +480,7 @@
 
         <div class="dash-stats-grid">
           <div class="stat-tile">
-            <span class="stat-val" id="statsMasteredTotal">0 / 96</span>
+            <span class="stat-val" id="statsMasteredTotal">0 / 144</span>
             <span class="stat-lbl">Sudah hafal</span>
           </div>
           <div class="stat-tile">
@@ -493,7 +511,7 @@
       </div>
 
       <div class="kamus-count-row">
-        <span id="kamusCountLabel">Menampilkan 96 aksara</span>
+        <span id="kamusCountLabel">Menampilkan 144 aksara</span>
       </div>
 
       <div id="kamusGrid" class="kamus-grid"></div>
@@ -559,6 +577,7 @@
 
       <div class="modal-footer-actions">
         <button type="button" class="btn-ghost btn-danger-text is-hidden" id="detailDeleteCustomBtn">Hapus kartu buatan sendiri</button>
+        <button type="button" class="btn-primary" id="detailPracticeWriteBtn">Latih tulis di kanvas</button>
       </div>
     </div>
   </div>
